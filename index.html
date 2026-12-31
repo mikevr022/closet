@@ -930,7 +930,7 @@ aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;
 
 <script>
 "use strict";
-const META={"salt": "ypHD383t6KjwPuu5iTrOBA==", "iter": 600000, "data": "d/cbc24e7eeb440d0f.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const META={"salt": "ypHD383t6KjwPuu5iTrOBA==", "iter": 600000, "data": "d/closet.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mem={};
 const LS={get(k){try{return localStorage.getItem("closet."+k)}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem("closet."+k,v)}catch{}},del(k){delete mem[k];try{localStorage.removeItem("closet."+k)}catch{}}};
 const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
@@ -1022,7 +1022,7 @@ let me=[],mine=[],tryPose="standing",busy=null,wish=[],ws={},showHid=false,key,i
 const state={category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",sort:"formality-desc",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false};
 const open_=async(buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
 const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt","encrypt"]);
-async function start(raw){key=await imp(raw);const r=await fetch(META.data);if(!r.ok)throw Error("net");
+async function start(raw){key=await imp(raw);const r=await fetch(META.data,{cache:"no-store"});if(!r.ok){if(r.status===404&&!/[?&]r=/.test(location.search)){if($("#rem").checked)LS.set("k",btoa(String.fromCharCode(...raw)));location.replace("?r="+Date.now());await new Promise(()=>{})}throw Error("net")}
  const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;wish=o.wish||[];me=o.me||[];wish.forEach(w=>{w.isWish=true;w.type=w.type||w.name});ws=J("wish",{});
  items.forEach(i=>{by[i.id]=i;i.also.forEach(m=>by[m.id]=i)});verd=J("verd",{});for(const k in verd){const i=by[k];if(i&&i.id!==k){verd[i.id]??=verd[k];delete verd[k]}}saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
  const d=J("draft",[]);d.forEach(put);
