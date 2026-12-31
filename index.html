@@ -52,7 +52,7 @@ dialog::backdrop{background:#0009}.d{padding:16px}.d .ph{max-height:52dvh;margin
 <dialog id="dlg"><div class="d" id="dd"></div></dialog>
 <script>
 "use strict";
-const META={"salt": "hmoqB5+66eAJu5jEqX2IGA==", "iter": 600000, "data": "d/8fbd3b060c288405.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const META={"salt": "aO3ZRMlZOnLPoq4ruwc7XQ==", "iter": 600000, "data": "d/6b7e2e303bd53ffd.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mem={};
 const LS={get(k){try{return localStorage.getItem("closet."+k)}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem("closet."+k,v)}catch{}},del(k){delete mem[k];try{localStorage.removeItem("closet."+k)}catch{}}};
 const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
