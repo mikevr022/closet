@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Closet</title>
+<style>
+:root{--bg:#f3f4f1;--card:#fff;--ink:#1c2420;--mute:#66706a;--line:#dde1dc;--acc:#24513f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#141815;--card:#1f2521;--ink:#eef1ee;--mute:#9da8a1;--line:#323a35;--acc:#8ecbb0;--on:#10201a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lock{min-height:100dvh;display:grid;place-items:center;padding:24px;margin-bottom:-76px}
+.lock form{width:min(360px,100%);display:grid;gap:14px}
+h1{font-size:30px;margin:0;letter-spacing:-.02em}
+input[type=password],input[type=text],input[type=search]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 16px;min-height:44px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}.btn:disabled{opacity:.5}
+.err{color:#b3392c;min-height:1.4em;margin:0}@media(prefers-color-scheme:dark){.err{color:#ff9d8f}}
+.chk{display:flex;gap:10px;align-items:center;color:var(--mute)}
+main,header{max-width:1100px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:baseline;justify-content:space-between;padding-top:20px;padding-bottom:12px}
+header h1{font-size:26px}.mute{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:99px;padding:9px 14px;min-height:42px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.item{border:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden;text-align:left;display:block;width:100%}
+.ph{aspect-ratio:3/4;background:#fff;display:block;position:relative}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}.ph img.photo{object-fit:cover}
+.cap{display:block;padding:9px 11px 11px;font-size:14px;line-height:1.3}.cap .mute{display:block;font-size:13px;margin-top:2px}
+.tag{position:absolute;left:8px;top:8px;background:#1c2420;color:#fff;font-size:12px;border-radius:6px;padding:2px 7px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:18px 0;min-height:60px;color:var(--mute)}nav button[aria-current=page]{color:var(--ink);font-weight:650;box-shadow:inset 0 3px var(--acc)}
+.look{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto}
+.slot{background:var(--card);border-radius:12px;overflow:hidden;position:relative}
+.slot .ph{aspect-ratio:1/1.1}.slot .row{display:flex;align-items:center;border-top:1px solid var(--line)}
+.slot .row button{flex:1;border:0;background:none;min-height:46px;font-size:14px}.slot .row button+button{border-left:1px solid var(--line)}
+.slot .ph.empty{display:grid;place-items:center;background:var(--card);color:var(--mute);width:100%;border:0}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.sv{background:var(--card);border-radius:12px;padding:12px}.sv .im{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}.sv .im .ph{border-radius:6px;overflow:hidden}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:90dvh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0009}.d{padding:16px}.d .ph{max-height:52dvh;margin:0 auto}.d h2{margin:14px 0 4px;font-size:21px}
+.verd{display:flex;gap:8px;margin:14px 0}.verd button{flex:1}.verd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+</style></head><body>
+<section class="lock" id="lock"><form id="f"><h1>Closet</h1>
+<label for="p">Passcode</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+<label class="chk"><input type="checkbox" id="rem" checked> Stay unlocked on this device</label>
+<button class="btn p" id="go">Open</button><p class="err" id="err" role="alert"></p></form></section>
+<div id="app" hidden><header><h1 id="ttl">Closet</h1><span class="mute" id="cnt"></span></header><main id="m"></main>
+<nav><button data-v="closet">Closet</button><button data-v="outfit">Outfit</button><button data-v="me">On me</button><button data-v="saved">Saved</button><button data-v="lock">Lock</button></nav></div>
+<dialog id="dlg"><div class="d" id="dd"></div></dialog>
+<script>
+"use strict";
+const META={"salt": "hmoqB5+66eAJu5jEqX2IGA==", "iter": 600000, "data": "d/8fbd3b060c288405.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mem={};
+const LS={get(k){try{return localStorage.getItem("closet."+k)}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem("closet."+k,v)}catch{}},del(k){delete mem[k];try{localStorage.removeItem("closet."+k)}catch{}}};
+const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
+let pose="all",looks=[],key,items=[],by={},view="closet",cat="all",q="",look={},locks={},verd={},saved=[];const urls={};
+const open_=async(buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+async function start(raw){key=await imp(raw);const r=await fetch(META.data);if(!r.ok)throw Error("net");
+ {const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks}
+ items.forEach(i=>by[i.id]=i);verd=J("verd",{});saved=J("saved",[]);$("#lock").hidden=true;$("#app").hidden=false;look=make();show("closet")}
+$("#f").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";$("#go").disabled=true;$("#go").textContent="Opening";
+ try{const pw=$("#p").value.trim().toLowerCase().replace(/[\s-]+/g,"-"),k=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]);
+ const raw=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(META.salt),iterations:META.iter},k,256));
+ await start(raw);if($("#rem").checked)LS.set("k",btoa(String.fromCharCode(...raw)));$("#p").value=""}
+ catch(x){$("#err").textContent=x.name==="OperationError"?"That passcode didn't work. Check the spelling and try again.":"Couldn't load the closet. Check your connection and try again."}
+ $("#go").disabled=false;$("#go").textContent="Open"};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:"300px"});
+async function load(im){const f=im.dataset.f;try{urls[f]??=(async()=>URL.createObjectURL(new Blob([await open_(new Uint8Array(await(await fetch(f)).arrayBuffer()))],{type:"image/webp"})))();im.src=await urls[f]}catch{delete urls[f];im.alt="Photo didn't load"}}
+const watch=r=>r.querySelectorAll("img[data-f]").forEach(i=>io.observe(i));
+const cap=s=>s[0].toUpperCase()+s.slice(1),name=i=>cap(i.color+" "+i.type);
+const pic=(i,t="")=>`<span class="ph"><img data-f="${esc(i.img)}" alt="${esc(name(i))}" class="${i.clean?"":"photo"}">${t}</span>`;
+const vt=i=>verd[i.id]?`<span class="tag">${verd[i.id]==="keep"?"Keep":"Donate"}</span>`:"";
+const card=i=>`<button class="item" data-i="${i.id}">${pic(i,vt(i))}<span class="cap">${esc(name(i))}</span></button>`;
+const CATS=[["all","All"],["top","Tops"],["layer","Layers"],["bottom","Bottoms"],["shoes","Shoes"],["other","Other"]];
+function list(){return items.filter(i=>(cat==="all"||(cat==="donate"?verd[i.id]==="donate":i.slot===cat))&&(!q||(name(i)+" "+i.pattern+" "+i.details+" "+i.fabric).toLowerCase().includes(q)))}
+function grid(){const l=list();$("#g").innerHTML=l.map(card).join("")||`<p class="mute">Nothing matches. Clear the search or pick another group.</p>`;$("#cnt").textContent=l.length+(l.length===1?" piece":" pieces");watch($("#g"))}
+/* pairing */
+const LOUD=i=>!/^(solid|heathered|brogue|perforated)/i.test(i.pattern||"solid");
+const FAM=[["neutral",/black|white|gr[ae]y|charcoal|navy|cream|beige|khaki|tan|brown|cognac|bone|denim|taupe/],["red",/red|burgundy|maroon|rust|berry|pink|magenta/],["orange",/orange|coral|gold|yellow|chartreuse/],["green",/green|olive|sage|mint|teal/],["blue",/blue/],["purple",/purple/]];
+const fam=i=>(FAM.find(f=>f[1].test(i.color))||["neutral"])[0];
+const dark=i=>/black|charcoal|navy|dark|brown/.test(i.color);
+function score(a,b){let s=10-3*Math.abs(a.formality-b.formality);const fa=fam(a),fb=fam(b);if(LOUD(a)&&LOUD(b))s-=5;if(fa==="neutral"||fb==="neutral")s+=3;else if(fa!==fb)s-=3;if(a.color===b.color&&a.slot!=="shoes"&&b.slot!=="shoes")s-=2;else if(dark(a)!==dark(b))s+=2;if(a.seasons!=="all"&&b.seasons!=="all"&&a.seasons!==b.seasons)s-=4;return s}
+const pool=s=>items.filter(i=>i.slot===s&&verd[i.id]!=="donate");
+const total=(i,o)=>Object.values(o).reduce((n,id)=>n+(id&&by[id]&&id!==i.id?score(i,by[id]):0),0);
+function pick(s,o,not){const l=pool(s).filter(i=>i.id!==not).map(i=>[total(i,o)+Math.random()*4,i]).sort((a,b)=>b[0]-a[0]);return l[0]?.[1].id}
+function make(){const o={};for(const s in locks)if(locks[s])o[s]=look[s];if(!o.top){const t=pool("top");o.top=t[Math.random()*t.length|0]?.id}for(const s of["bottom","shoes"])o[s]??=pick(s,o);if(locks.layer)o.layer=look.layer;return o}
+const SL=[["top","Top"],["layer","Layer"],["bottom","Bottom"],["shoes","Shoes"]];
+const ids=o=>SL.map(([s])=>o[s]).filter(Boolean).sort().join();
+const worn=o=>looks.filter(l=>[...l.items].sort().join()===ids(o));
+const lk=l=>`<button class="item" data-look="${l.id}"><span class="ph"><img class="photo" data-f="${esc(l.img)}" alt="Me ${esc(l.pose)} in ${esc(l.items.map(i=>by[i]?name(by[i]):"").filter(Boolean).join(", "))}"></span><span class="cap">${esc(cap(l.pose))}</span></button>`;
+function meV(){$("#cnt").textContent=looks.length?looks.length+(looks.length===1?" look":" looks"):"";$("#m").innerHTML=looks.length?`<div class="chips">${["all",...new Set(looks.map(l=>l.pose))].map(p=>`<button class="chip" data-pose="${esc(p)}" aria-pressed="${p===pose}">${esc(cap(p))}</button>`).join("")}</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(165px,1fr))">${looks.filter(l=>pose==="all"||l.pose===pose).map(lk).join("")}</div>`:`<p>No photos of you wearing outfits yet.</p><p class="mute">Build an outfit, then tap Copy try-on request and paste it into Antigravity. The pictures show up here after the next update.</p>`;watch($("#m"))}
+function lookD(id){const l=looks.find(x=>x.id===id);$("#dd").innerHTML=`<span class="ph" style="max-height:66dvh;aspect-ratio:3/4"><img data-f="${esc(l.img)}" alt="Me ${esc(l.pose)}"></span><h2>What I'm wearing</h2><div class="mini">${l.items.map(i=>by[i]?`<button class="item" data-i="${i}" aria-label="${esc(name(by[i]))}">${pic(by[i])}</button>`:"").join("")}</div><p><button class="btn p" data-open="${l.id}">Open in Outfit</button> <button class="btn" data-x>Close</button></p>`;delete $("#dd").dataset.id;if(!$("#dlg").open)$("#dlg").showModal();$("#dlg").scrollTop=0;watch($("#dd"))}
+const ask=()=>`In C:\\Claude Sandbox\\Virtual Closet, follow TRY-ON-INSTRUCTIONS.md for this outfit, in all three poses (standing, walking, sitting): ${SL.map(([s])=>by[look[s]]?look[s]+" ("+name(by[look[s]])+")":"").filter(Boolean).join(", ")}.`;
+function outfit(){const w=worn(look);$("#m").innerHTML=`${w.length?`<div class="grid" style="max-width:520px;margin:0 auto 14px">${w.map(lk).join("")}</div>`:""}<div class="look">${SL.map(([s,l])=>{const i=by[look[s]];return`<div class="slot">${i?`<button class="item" data-i="${i.id}">${pic(i,locks[s]?'<span class="tag">Locked</span>':"")}</button>`:`<button class="ph empty" data-swap="${s}">${s==="layer"?"Add a layer":"Pick "+l.toLowerCase()}</button>`}<div class="row"><button data-swap="${s}">${i?"Swap":"Pick"}</button><button data-choose="${s}">Choose</button>${i?s==="layer"?`<button data-rm="${s}">Remove</button>`:`<button data-lk="${s}">${locks[s]?"Unlock":"Lock"}</button>`:""}</div></div>`}).join("")}</div>
+<div class="acts"><button class="btn p" data-a="shuffle">New outfit</button><button class="btn" data-a="save">Save outfit</button>${w.length?"":`<button class="btn" data-a="ask">Copy try-on request</button>`}</div><textarea id="askt" readonly hidden rows="5" style="width:100%;max-width:520px;display:block;margin:0 auto;font:inherit;padding:12px;border-radius:10px"></textarea>`;$("#cnt").textContent="";watch($("#m"))}
+function savedV(){$("#cnt").textContent=saved.length?saved.length+" saved":"";$("#m").innerHTML=saved.length?`<div class="saved">${saved.map((o,n)=>`<div class="sv"><div class="im">${SL.map(([s])=>by[o[s]]?pic(by[o[s]]):"").join("")}</div><button class="btn" data-wear="${n}">Open</button> <button class="btn" data-del="${n}">Delete</button></div>`).join("")}</div>`:`<p>No saved outfits yet. Build one in Outfit and tap Save outfit. Saved outfits stay on this device.</p>`;watch($("#m"))}
+function show(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("#ttl").textContent=v==="closet"?"Closet":v==="outfit"?"Outfit":v==="me"?"On me":"Saved outfits";scrollTo(0,0);
+ if(v==="outfit")return outfit();if(v==="saved")return savedV();if(v==="me")return meV();
+ const cs=[...CATS,["donate","Donate pile"]];$("#m").innerHTML=`<input type="search" id="q" placeholder="Search color, type or brand" aria-label="Search" value="${esc(q)}"><div class="chips">${cs.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join("")}</div><div class="grid" id="g"></div>`;$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};grid()}
+function detail(id){const i=by[id],pr=["top","bottom","shoes","layer"].filter(s=>s!==i.slot).flatMap(s=>pool(s).map(x=>[score(i,x),x]).sort((a,b)=>b[0]-a[0]).slice(0,s==="layer"?2:3).map(x=>x[1])).slice(0,8);
+ $("#dd").innerHTML=`${pic(i)}<h2>${esc(name(i))}</h2><p class="mute">${esc([i.pattern,i.fabric!=="unknown"&&i.fabric,i.condition].filter(Boolean).join(", "))}</p><p>${esc(cap(i.details||""))}</p>
+<div class="verd"><button class="btn" data-vd="keep" aria-pressed="${verd[id]==="keep"}">Keep</button><button class="btn" data-vd="donate" aria-pressed="${verd[id]==="donate"}">Donate</button></div>
+${looks.some(l=>l.items.includes(id))?`<h2>On me</h2><div class="mini" style="margin-bottom:14px">${looks.filter(l=>l.items.includes(id)).slice(0,8).map(lk).join("")}</div>`:""}${i.slot==="other"?"":`<button class="btn p" data-use="${id}">Build an outfit with this</button><h2>Goes with</h2><div class="mini">${pr.map(x=>`<button class="item" data-i="${x.id}" aria-label="${esc(name(x))}">${pic(x)}</button>`).join("")}</div>`}<p><button class="btn" data-x>Close</button></p>`;
+ $("#dd").dataset.id=id;if(!$("#dlg").open)$("#dlg").showModal();$("#dlg").scrollTop=0;watch($("#dd"))}
+function choose(s){$("#dd").innerHTML=`<h2>Choose ${s==="shoes"?"shoes":"a "+s}</h2><div class="mini" style="grid-template-columns:repeat(3,1fr)">${pool(s).map(i=>[total(i,{...look,[s]:null}),i]).sort((a,b)=>b[0]-a[0]).map(([,i])=>`<button class="item" data-put="${s}:${i.id}" aria-label="${esc(name(i))}">${pic(i)}</button>`).join("")||"<p>Nothing in this group yet.</p>"}</div><p><button class="btn" data-x>Close</button></p>`;$("#dlg").showModal();watch($("#dd"))}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===$("#dlg"))return $("#dlg").close();if(!b)return;const d=b.dataset;
+ if(d.v==="lock"){LS.del("k");location.reload()}else if(d.v)show(d.v);else if(d.c){cat=d.c;show("closet")}else if(d.i)detail(d.i);else if(d.look)lookD(d.look);else if(d.pose){pose=d.pose;meV()}else if(d.open){const l=looks.find(x=>x.id===d.open);look={};locks={};l.items.forEach(i=>by[i]&&(look[by[i].slot]=i));$("#dlg").close();show("outfit")}else if(d.a==="ask"){const t=$("#askt");t.value=ask();const f=()=>{t.hidden=false;t.focus();t.select()};navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>b.textContent="Copied",f):f()}else if("x"in d)$("#dlg").close();
+ else if(d.vd){const id=$("#dd").dataset.id;verd[id]===d.vd?delete verd[id]:verd[id]=d.vd;LS.set("verd",JSON.stringify(verd));detail(id);if(view==="closet")grid()}
+ else if(d.use){const i=by[d.use];locks={[i.slot]:true};look={[i.slot]:i.id};look=make();$("#dlg").close();show("outfit")}
+ else if(d.swap){const o={...look,[d.swap]:null};look[d.swap]=pick(d.swap,o,look[d.swap])??look[d.swap];locks[d.swap]=false;outfit()}
+ else if(d.choose)choose(d.choose);else if(d.put){const[s,id]=d.put.split(":");look[s]=id;$("#dlg").close();outfit()}
+ else if(d.rm){delete look[d.rm];outfit()}else if(d.lk){locks[d.lk]=!locks[d.lk];outfit()}
+ else if(d.a==="shuffle"){look=make();outfit()}else if(d.a==="save"){saved.unshift({...look});LS.set("saved",JSON.stringify(saved));b.textContent="Saved";b.disabled=true}
+ else if(d.wear){look={...saved[d.wear]};locks={};show("outfit")}else if(d.del){saved.splice(d.del,1);LS.set("saved",JSON.stringify(saved));savedV()}});
+(async()=>{const k=LS.get("k");if(k)try{await start(b64(k))}catch(x){if(x.name==="OperationError")LS.del("k")}})();
+</script></body></html>
