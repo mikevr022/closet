@@ -1,120 +1,1109 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Closet</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>My Closet</title>
 <style>
-:root{--bg:#f3f4f1;--card:#fff;--ink:#1c2420;--mute:#66706a;--line:#dde1dc;--acc:#24513f;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#141815;--card:#1f2521;--ink:#eef1ee;--mute:#9da8a1;--line:#323a35;--acc:#8ecbb0;--on:#10201a}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.lock{min-height:100dvh;display:grid;place-items:center;padding:24px;margin-bottom:-76px}
-.lock form{width:min(360px,100%);display:grid;gap:14px}
-h1{font-size:30px;margin:0;letter-spacing:-.02em}
-input[type=password],input[type=text],input[type=search]{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 16px;min-height:44px}
-.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}.btn:disabled{opacity:.5}
-.err{color:#b3392c;min-height:1.4em;margin:0}@media(prefers-color-scheme:dark){.err{color:#ff9d8f}}
-.chk{display:flex;gap:10px;align-items:center;color:var(--mute)}
-main,header{max-width:1100px;margin:0 auto;padding:0 16px}
-header{display:flex;align-items:baseline;justify-content:space-between;padding-top:20px;padding-bottom:12px}
-header h1{font-size:26px}.mute{color:var(--mute);font-size:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
-.chip{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:99px;padding:9px 14px;min-height:42px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
-.item{border:0;padding:0;background:var(--card);border-radius:12px;overflow:hidden;text-align:left;display:block;width:100%}
-.ph{aspect-ratio:3/4;background:#fff;display:block;position:relative}
-.ph img{width:100%;height:100%;object-fit:contain;display:block}.ph img.photo{object-fit:cover}
-.cap{display:block;padding:9px 11px 11px;font-size:14px;line-height:1.3}.cap .mute{display:block;font-size:13px;margin-top:2px}
-.tag{position:absolute;left:8px;top:8px;background:#1c2420;color:#fff;font-size:12px;border-radius:6px;padding:2px 7px}
-nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;border:0;background:none;padding:18px 0;min-height:60px;color:var(--mute)}nav button[aria-current=page]{color:var(--ink);font-weight:650;box-shadow:inset 0 3px var(--acc)}
-.look{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto}
-.slot{background:var(--card);border-radius:12px;overflow:hidden;position:relative}
-.slot .ph{aspect-ratio:1/1.1}.slot .row{display:flex;align-items:center;border-top:1px solid var(--line)}
-.slot .row button{flex:1;border:0;background:none;min-height:46px;font-size:14px}.slot .row button+button{border-left:1px solid var(--line)}
-.slot .ph.empty{display:grid;place-items:center;background:var(--card);color:var(--mute);width:100%;border:0}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
-.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.sv{background:var(--card);border-radius:12px;padding:12px}.sv .im{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}.sv .im .ph{border-radius:6px;overflow:hidden}
-dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:90dvh;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#0009}.d{padding:16px}.d .ph{max-height:52dvh;margin:0 auto}.d h2{margin:14px 0 4px;font-size:21px}
-.verd{display:flex;gap:8px;margin:14px 0}.verd button{flex:1}.verd button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-hover: #efefef;
+      --border: #e5e5e5;
+      --text: #111111;
+      --text-muted: #666666;
+      --text-light: #717171;
+      --accent: #d31334;
+      --accent-dark: #a90e29;
+      --radius: 4px;
+      --radius-lg: 8px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav - Lululemon Minimalist Style */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 24px;
+      height: 100%;
+    }
+    .nav-tab {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      height: 100%;
+      border-bottom: 2px solid transparent;
+      padding: 0 4px;
+      transition: color 0.15s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+    .pill-count {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .nav-tab.active .pill-count {
+      background: var(--text);
+      color: #fff;
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .search-wrap input:focus {
+      background: #fff;
+      border-color: var(--text);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    /* Hero Strip */
+    .closet-hero {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 28px 28px 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-title h1 {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero-title p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: left;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* Category Pills Bar */
+    .category-bar {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .cat-btn:hover { border-color: var(--text); }
+    .cat-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Main Layout */
+    .workspace {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+    }
+
+    /* Sidebar Filters */
+    aside.filters {
+      position: sticky;
+      top: 88px;
+      align-self: start;
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+    .filter-group {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-group:first-child { padding-top: 0; }
+    .filter-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .clear-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .swatch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.18);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s;
+    }
+    .swatch-btn:hover { transform: scale(1.1); }
+    .swatch-btn.active {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--text); }
+    .chip.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .checkbox-row input { accent-color: var(--accent); }
+
+    /* Toolbar above Grid */
+    .grid-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .result-count {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .sort-select {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Lululemon Product Grid */
+    .closet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 28px 20px;
+    }
+    .item-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #ffffff;
+      border: 1px solid #f0f0f0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #ffffff;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+    .card-media img.orig-fallback {
+      object-fit: cover;
+      object-position: center;
+    }
+    .item-card:hover .card-media img {
+      transform: scale(1.04);
+    }
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: none;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 2px;
+      width: fit-content;
+    }
+    .badge-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .quick-add-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(17, 17, 17, 0.9);
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: var(--radius);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s, transform 0.18s, background 0.15s;
+    }
+    .item-card:hover .quick-add-btn,
+    .quick-add-btn.in-outfit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .quick-add-btn:hover { background: var(--accent); }
+    .quick-add-btn.in-outfit { background: var(--accent); }
+
+    .card-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+    .mini-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    .item-id {
+      font-size: 11px;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: capitalize;
+      margin-bottom: 2px;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .card-note {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Outfit Builder View */
+    .outfit-view {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 28px 28px 72px;
+      display: none;
+    }
+    .outfit-view.active { display: block; }
+    .closet-view.hidden { display: none; }
+
+    .outfit-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .occasion-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid var(--text);
+      background: #fff;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface); }
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #333; }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    .outfit-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+    .outfit-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .outfit-slot-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .outfit-slot-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+    .outfit-slot-info {
+      padding: 10px;
+      font-size: 12px;
+    }
+    .slot-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .save-outfit-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .save-outfit-row input {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+      min-width: 240px;
+      background: #fff;
+    }
+    .saved-outfits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .saved-outfit-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: #fff;
+    }
+    .saved-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .saved-thumbs img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 3px;
+      background: var(--surface);
+    }
+
+    /* Item Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 980px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      right: 12px;
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+    }
+    .modal-photo {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      position: relative;
+      border-right: 1px solid var(--border);
+    }
+    .modal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+    .modal-photo img.orig-fallback {
+      object-fit: cover;
+      object-position: center;
+    }
+    .photo-toggle {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      background: rgba(17, 17, 17, 0.85);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      z-index: 4;
+    }
+    .photo-toggle button {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .photo-toggle button.active {
+      background: #ffffff;
+      color: #111111;
+    }
+    .modal-body {
+      padding: 28px 32px;
+    }
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin-bottom: 12px;
+    }
+    .spoken-box {
+      background: #fdf3f5;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 18px;
+      margin: 16px 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .spec-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      margin-bottom: 2px;
+    }
+    .spec-val {
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+    .details-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .formality-bars {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      margin-left: 6px;
+    }
+    .f-bar {
+      width: 14px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--border);
+    }
+    .f-bar.on { background: var(--text); }
+
+    .pairings-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .pairings-section h3 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .pairings-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .pair-card {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .pair-card:hover { border-color: var(--text); }
+    .pair-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+    .pair-card-label {
+      padding: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: capitalize;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+      aside.filters { position: static; max-height: none; }
+      .modal { grid-template-columns: 1fr; }
+      .modal-photo { min-height: 320px; max-height: 460px; }
+    }
+  
+[hidden]{display:none!important}
+button,input,select{font-family:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.brand-mark{background:none}.brand-mark svg{width:28px;height:28px;display:block}
+.lock{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.lock form{width:min(340px,100%);display:grid;gap:14px}
+.lock h1{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.lock input[type=password]{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:16px}
+.lock .err{color:var(--accent);font-size:14px;min-height:1.4em}
+.color-head{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;padding:14px 0 8px;border-bottom:1px solid var(--border)}
+.color-head .mini-dot{width:18px;height:18px}.color-head span:last-child{font-weight:500;color:var(--text-muted);font-size:13px}
+.swatch-btn{width:30px;height:30px}
+.badge-keep{background:#1f6b43;color:#fff}.badge-donate{background:#111;color:#fff}
+.view{max-width:1480px;margin:0 auto;padding:28px 28px 72px}
+.view h1{font-size:26px;font-weight:700}.view .lead{color:var(--text-muted);font-size:14px;margin:4px 0 18px;max-width:62ch}
+.view h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.outfit-slot-card img{object-fit:contain;background:#fff;cursor:pointer}
+.slot-acts{display:flex;border-top:1px solid var(--border)}
+.slot-acts button{flex:1;border:0;background:#fff;min-height:42px;font-size:12px;font-weight:600;cursor:pointer}
+.slot-acts button+button{border-left:1px solid var(--border)}.slot-acts button.on{background:var(--text);color:#fff}
+.slot-empty{width:100%;aspect-ratio:3/4;border:0;background:#fff;color:var(--text-muted);font-size:13px;cursor:pointer}
+.slot-lab{font-size:10px;text-transform:uppercase;color:var(--text-light);font-weight:700}
+.slot-name{font-weight:600}.cap1::first-letter{text-transform:uppercase}
+.saved-thumbs img{object-fit:contain;background:#fff;cursor:pointer}
+.look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-top:16px}
+.look-card{border:0;background:none;text-align:left;cursor:pointer;padding:0}.look-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:var(--radius);background:var(--surface)}
+.look-card span{display:block;font-size:13px;font-weight:600;padding-top:8px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pick{border:1px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;padding:0;overflow:hidden;text-align:left}
+.pick img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}.pick span{display:block;padding:6px 8px;font-size:12px;font-weight:600}
+.modal.wide{grid-template-columns:1fr}.modal.wide .modal-photo{display:none}
+.modal-kicker+.modal-title{text-transform:none}
+.pair-card{background:#fff;padding:0;text-align:left}.pair-card img{object-fit:contain}
+#askt{width:100%;margin-top:12px;padding:12px;font-size:14px;border:1px solid var(--border);border-radius:var(--radius)}
+.more-btn{display:none}
+@media(hover:none){.quick-add-btn{opacity:1;transform:none}}
+@media(max-width:960px){
+.nav-inner{height:auto;flex-wrap:wrap;padding:10px 16px 0;gap:10px 16px}
+.search-wrap{flex:1 1 150px;max-width:none}.search-wrap input{font-size:16px;padding:9px 12px 9px 34px}
+.nav-tabs{order:3;width:100%;height:44px;gap:18px;overflow-x:auto;scrollbar-width:none}.nav-tab{white-space:nowrap;font-size:12px}
+.closet-hero,.category-bar{padding-left:16px;padding-right:16px}.closet-hero{padding-top:18px;padding-bottom:14px}.hero-title h1{font-size:26px}
+.hero-stats{gap:18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.stat{white-space:nowrap}
+.category-bar{scrollbar-width:none}.cat-btn{padding:10px 14px}
+.workspace{padding:16px 16px 48px;gap:16px;grid-template-columns:minmax(0,1fr)}
+aside.filters{padding:0;overflow:visible}.filter-group{padding:12px 0}
+.swatch-grid{gap:7px}.swatch-btn{width:32px;height:32px}.chip{padding:10px 12px}
+aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;margin-top:12px}
+.closet-grid,.look-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+.quick-add-btn{left:6px;right:6px;bottom:6px;padding:10px 4px;font-size:10px;letter-spacing:.03em}
+.card-badges{top:6px;left:6px}.sort-select{font-size:16px}
+.view{padding:18px 16px 56px}.outfit-stage{padding:14px}.outfit-slots{grid-template-columns:1fr 1fr;gap:10px}
+.save-outfit-row input{min-width:0;flex:1 1 100%;font-size:16px}
+.modal-backdrop{padding:10px}.modal-photo{border-right:0;min-height:0;height:min(56vh,440px)}.modal-body{padding:18px 16px}
+.modal-close{width:42px;height:42px}.photo-toggle button{padding:9px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<section class="lock" id="lock"><form id="f"><h1>Closet</h1>
+<section class="lock" id="lock"><form id="f"><h1>My Closet</h1>
 <label for="p">Passcode</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-<label class="chk"><input type="checkbox" id="rem" checked> Stay unlocked on this device</label>
-<button class="btn p" id="go">Open</button><p class="err" id="err" role="alert"></p></form></section>
-<div id="app" hidden><header><h1 id="ttl">Closet</h1><span class="mute" id="cnt"></span></header><main id="m"></main>
-<nav><button data-v="closet">Closet</button><button data-v="outfit">Outfit</button><button data-v="me">On me</button><button data-v="saved">Saved</button><button data-v="lock">Lock</button></nav></div>
-<dialog id="dlg"><div class="d" id="dd"></div></dialog>
+<label class="checkbox-row"><input type="checkbox" id="rem" checked> Stay unlocked on this device</label>
+<button class="btn btn-primary" id="go">Open</button><p class="err" id="err" role="alert"></p></form></section>
+<div id="app" hidden>
+<header><div class="nav-inner">
+<div class="brand"><div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><g fill="#111"><path d="M92 28 L92 128 L38 128 Z"/><path d="M104 56 Q150 88 156 128 L104 128 Z"/><path d="M28 142 L172 142 Q150 172 100 172 Q50 172 28 142 Z"/></g></svg></div><span>My Closet</span></div>
+<div class="nav-tabs">
+<button class="nav-tab" data-view="closet">Wardrobe <span class="pill-count" id="navTotalCount">0</span></button>
+<button class="nav-tab" data-view="outfits">Outfit Builder <span class="pill-count" id="navOutfitCount">0</span></button>
+<button class="nav-tab" data-view="me">On Me <span class="pill-count" id="navMeCount">0</span></button>
+<button class="nav-tab" data-act="lock">Lock</button></div>
+<div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="searchInput" aria-label="Search" placeholder="Search type, color, fabric, brand, notes" /></div>
+</div></header>
+<div id="closetView">
+<section class="closet-hero"><div class="hero-title"><h1>Your Wardrobe</h1><p>Tap any piece for details, your spoken notes and what it pairs with.</p></div><div class="hero-stats" id="heroStats"></div></section>
+<div class="category-bar" id="categoryBar"></div>
+<main class="workspace">
+<aside class="filters" id="filters">
+<div class="filter-group"><div class="filter-header"><span>Color</span><button class="clear-link" id="clearAllBtn">Reset All</button></div><div class="swatch-grid" id="colorSwatches"></div><button class="btn more-btn" id="moreBtn" aria-expanded="false">More filters</button></div>
+<div class="filter-group extra"><div class="filter-header"><span>Formality</span></div><div class="chip-list" id="formalityChips"></div></div>
+<div class="filter-group extra"><div class="filter-header"><span>Season</span></div><div class="chip-list" id="seasonChips"></div></div>
+<div class="filter-group extra"><div class="filter-header"><span>Pattern</span></div><div class="chip-list" id="patternChips"></div></div>
+<div class="filter-group extra"><div class="filter-header"><span>Quick Filters</span></div>
+<label class="checkbox-row"><input type="checkbox" data-flag="onlySpoken" /><span>Has spoken notes</span></label>
+<label class="checkbox-row"><input type="checkbox" data-flag="onlyDuplicates" /><span>Near duplicates only</span></label>
+<label class="checkbox-row"><input type="checkbox" data-flag="onlyKeep" /><span>Marked keep</span></label>
+<label class="checkbox-row"><input type="checkbox" data-flag="onlyDonate" /><span>Donate pile</span></label></div>
+</aside>
+<section><div class="grid-toolbar"><div class="result-count" id="resultCount"></div>
+<select class="sort-select" id="sortSelect" aria-label="Sort"><option value="id-asc">Order in video</option><option value="color-asc">Grouped by color</option><option value="type-asc">Type: A to Z</option><option value="formality-desc">Formality: high to low</option><option value="formality-asc">Formality: low to high</option></select></div>
+<div class="closet-grid" id="closetGrid"></div></section>
+</main></div>
+<div class="view" id="outfitView" hidden>
+<div class="outfit-header-bar"><div><h1>Outfit Builder & Lookbook</h1><p class="lead" style="margin-bottom:0">Pick an occasion, then swap, choose or lock any piece.</p></div>
+<div class="occasion-btns"><button class="btn" data-gen="1">Gym / Lounge</button><button class="btn" data-gen="2">Everyday Casual</button><button class="btn" data-gen="3">Smart Casual</button><button class="btn" data-gen="4">Business / Formal</button></div></div>
+<div class="outfit-stage"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Current Outfit Draft</h2><button class="clear-link" data-act="clear">Clear Draft</button></div>
+<div class="outfit-slots" id="draftSlots"></div>
+<div class="save-outfit-row"><input type="text" id="outfitNameInput" aria-label="Outfit name" placeholder="Name this outfit" /><button class="btn btn-accent" data-act="save">Save Outfit</button><button class="btn" data-act="ask" id="askBtn">Copy try-on request</button></div>
+<textarea id="askt" rows="5" readonly hidden></textarea><div id="draftLooks"></div></div>
+<h2>Saved Outfits</h2><div class="saved-outfits-grid" id="savedOutfitsGrid"></div></div>
+<div class="view" id="meView" hidden></div>
+</div>
+<div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-label="Details"><div class="modal" id="modal"><button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+<div class="modal-photo"><img id="modalImg" alt="" /><div class="photo-toggle" id="photoToggle"><button type="button" id="btnStudio">Studio</button><button type="button" id="btnOriginal">Original</button></div></div>
+<div class="modal-body" id="modalBody"></div></div></div>
+
 <script>
 "use strict";
-const META={"salt": "aO3ZRMlZOnLPoq4ruwc7XQ==", "iter": 600000, "data": "d/6b7e2e303bd53ffd.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const META={"salt": "3kV8NJLzz+H1ikkOgROsLQ==", "iter": 600000, "data": "d/509867804cfe09db.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mem={};
 const LS={get(k){try{return localStorage.getItem("closet."+k)}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem("closet."+k,v)}catch{}},del(k){delete mem[k];try{localStorage.removeItem("closet."+k)}catch{}}};
 const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
-let pose="all",looks=[],key,items=[],by={},view="closet",cat="all",q="",look={},locks={},verd={},saved=[];const urls={};
+
+    const CATEGORY_LABELS = {
+      all: "All Items",
+      top: "Tops",
+      activewear: "Activewear",
+      bottom: "Bottoms",
+      outerwear: "Outerwear",
+      suit_formal: "Suit & Formal",
+      footwear: "Footwear",
+      accessory: "Accessories",
+      underwear_socks: "Underwear & Socks",
+      other: "Other"
+    };
+
+    const FORMALITY_LABELS = {
+      1: "1 · Gym / Lounge",
+      2: "2 · Casual",
+      3: "3 · Smart Casual",
+      4: "4 · Business",
+      5: "5 · Formal"
+    };
+
+    const COLOR_MAP = {
+      black: "#181818",
+      white: "#f9f9f9",
+      "off-white": "#f2efe9",
+      cream: "#ede6d6",
+      beige: "#d8cbb8",
+      khaki: "#c2b280",
+      tan: "#c8a97e",
+      brown: "#6b4c35",
+      charcoal: "#3a3d40",
+      gray: "#8a8f96",
+      grey: "#8a8f96",
+      navy: "#1c2b4a",
+      blue: "#2f5d8c",
+      "light blue": "#8db4d8",
+      green: "#2f5c41",
+      olive: "#556143",
+      red: "#b22234",
+      burgundy: "#6b1d2f",
+      purple: "#4f2d7f",
+      yellow: "#e6d82e",
+      neon: "#d9f028",
+      orange: "#d96b27",
+      pink: "#d98ca3"
+    };
+
+    function colorToHex(colorStr) {
+      const c = (colorStr || "").toLowerCase();
+      if (COLOR_MAP[c]) return COLOR_MAP[c];
+      for (const [k, hex] of Object.entries(COLOR_MAP)) {
+        if (c.includes(k)) return hex;
+      }
+      return "#b0b0b0";
+    }
+
+    // first matching rule wins
+    const FAMILY_RULES = [["White / Cream",/off-white|cream|ivory|white|bone/],["Khaki / Tan",/beige|khaki|\btan\b|heathered tan|taupe|brown|cognac/],["Green / Olive",/green|olive|sage|mint/],["Black",/\bblack/],["Blue / Navy",/navy|blue|teal/],["Grey / Charcoal",/charcoal|gr[ae]y|slate/],["Red / Burgundy",/red|burgundy|maroon|pink|magenta|berry/],["Purple",/purple|violet/],["Yellow / Bright",/yellow|neon|gold|orange|chartreuse/]];
+    function colorFamily(c) { c=(c||"").toLowerCase(); if(/^charcoal/.test(c)) return "Grey / Charcoal"; return (FAMILY_RULES.find(r=>r[1].test(c))||["Other"])[0]; }
+
+    const FAMILY_HEX = {
+      "Black": "#181818",
+      "White / Cream": "#f4f1ea",
+      "Grey / Charcoal": "#6e737a",
+      "Blue / Navy": "#243b63",
+      "Khaki / Tan": "#c8b694",
+      "Green / Olive": "#4a5d45",
+      "Red / Burgundy": "#9e2536",
+      "Purple": "#4f2d7f",
+      "Yellow / Bright": "#dfeb34",
+      "Other": "#aaaaaa"
+    };
+
+    function patternGroup(p) {
+      const s = (p || "").toLowerCase();
+      if (s.startsWith("solid")) return "Solid";
+      if (s.includes("graphic") || s.includes("print") || s.includes("logo") || s.includes("text")) return "Graphic";
+      if (s.includes("stripe")) return "Striped";
+      if (s.includes("plaid") || s.includes("check")) return "Plaid / Check";
+      return "Other";
+    }
+
+
+let key,items=[],looks=[],by={},verd={},saved=[],draft={},locks={},extras=[],pose="all";const urls={};
+const state={category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",sort:"id-asc",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false};
 const open_=async(buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
 const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
 async function start(raw){key=await imp(raw);const r=await fetch(META.data);if(!r.ok)throw Error("net");
- {const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks}
- items.forEach(i=>by[i.id]=i);verd=J("verd",{});saved=J("saved",[]);$("#lock").hidden=true;$("#app").hidden=false;look=make();show("closet")}
+ const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;
+ items.forEach(i=>by[i.id]=i);verd=J("verd",{});saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
+ const d=J("draft",[]);d.forEach(put);
+ $("#lock").hidden=true;$("#app").hidden=false;init();go("closet")}
+
 $("#f").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";$("#go").disabled=true;$("#go").textContent="Opening";
  try{const pw=$("#p").value.trim().toLowerCase().replace(/[\s-]+/g,"-"),k=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]);
  const raw=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(META.salt),iterations:META.iter},k,256));
  await start(raw);if($("#rem").checked)LS.set("k",btoa(String.fromCharCode(...raw)));$("#p").value=""}
  catch(x){$("#err").textContent=x.name==="OperationError"?"That passcode didn't work. Check the spelling and try again.":"Couldn't load the closet. Check your connection and try again."}
  $("#go").disabled=false;$("#go").textContent="Open"};
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:"300px"});
 async function load(im){const f=im.dataset.f;try{urls[f]??=(async()=>URL.createObjectURL(new Blob([await open_(new Uint8Array(await(await fetch(f)).arrayBuffer()))],{type:"image/webp"})))();im.src=await urls[f]}catch{delete urls[f];im.alt="Photo didn't load"}}
 const watch=r=>r.querySelectorAll("img[data-f]").forEach(i=>io.observe(i));
-const cap=s=>s[0].toUpperCase()+s.slice(1),name=i=>cap(i.color+" "+i.type);
-const pic=(i,t="")=>`<span class="ph"><img data-f="${esc(i.img)}" alt="${esc(name(i))}" class="${i.clean?"":"photo"}">${t}</span>`;
-const vt=i=>verd[i.id]?`<span class="tag">${verd[i.id]==="keep"?"Keep":"Donate"}</span>`:"";
-const card=i=>`<button class="item" data-i="${i.id}">${pic(i,vt(i))}<span class="cap">${esc(name(i))}</span></button>`;
-const CATS=[["all","All"],["top","Tops"],["layer","Layers"],["bottom","Bottoms"],["shoes","Shoes"],["other","Other"]];
-function list(){return items.filter(i=>(cat==="all"||(cat==="donate"?verd[i.id]==="donate":i.slot===cat))&&(!q||(name(i)+" "+i.pattern+" "+i.details+" "+i.fabric).toLowerCase().includes(q)))}
-function grid(){const l=list();$("#g").innerHTML=l.map(card).join("")||`<p class="mute">Nothing matches. Clear the search or pick another group.</p>`;$("#cnt").textContent=l.length+(l.length===1?" piece":" pieces");watch($("#g"))}
-/* pairing */
+
 const LOUD=i=>!/^(solid|heathered|brogue|perforated)/i.test(i.pattern||"solid");
 const FAM=[["neutral",/black|white|gr[ae]y|charcoal|navy|cream|beige|khaki|tan|brown|cognac|bone|denim|taupe/],["red",/red|burgundy|maroon|rust|berry|pink|magenta/],["orange",/orange|coral|gold|yellow|chartreuse/],["green",/green|olive|sage|mint|teal/],["blue",/blue/],["purple",/purple/]];
 const fam=i=>(FAM.find(f=>f[1].test(i.color))||["neutral"])[0];
 const dark=i=>/black|charcoal|navy|dark|brown/.test(i.color);
-function score(a,b){let s=10-3*Math.abs(a.formality-b.formality);const fa=fam(a),fb=fam(b);if(LOUD(a)&&LOUD(b))s-=5;if(fa==="neutral"||fb==="neutral")s+=3;else if(fa!==fb)s-=3;if(a.color===b.color&&a.slot!=="shoes"&&b.slot!=="shoes")s-=2;else if(dark(a)!==dark(b))s+=2;if(a.seasons!=="all"&&b.seasons!=="all"&&a.seasons!==b.seasons)s-=4;return s}
-const pool=s=>items.filter(i=>i.slot===s&&verd[i.id]!=="donate");
+function score(a,b){let s=10-3*Math.abs(a.formality-b.formality);const na=/novelty|jersey/.test(a.type),nb=/novelty|jersey/.test(b.type);if(na&&nb)s+=12;else if(na||nb)s-=9;const fa=fam(a),fb=fam(b);if(LOUD(a)&&LOUD(b))s-=5;if(fa==="neutral"||fb==="neutral")s+=3;else if(fa!==fb)s-=3;if(a.color===b.color&&a.slot!=="shoes"&&b.slot!=="shoes")s-=2;else if(dark(a)!==dark(b))s+=2;if(a.seasons!=="all"&&b.seasons!=="all"&&a.seasons!==b.seasons)s-=4;return s}
+const pool=s=>items.filter(i=>i.slot===s&&verd[i.id]!=="donate"&&i.img);
 const total=(i,o)=>Object.values(o).reduce((n,id)=>n+(id&&by[id]&&id!==i.id?score(i,by[id]):0),0);
-function pick(s,o,not){const l=pool(s).filter(i=>i.id!==not).map(i=>[total(i,o)+Math.random()*4,i]).sort((a,b)=>b[0]-a[0]);return l[0]?.[1].id}
-function make(){const o={};for(const s in locks)if(locks[s])o[s]=look[s];if(!o.top){const t=pool("top");o.top=t[Math.random()*t.length|0]?.id}for(const s of["bottom","shoes"])o[s]??=pick(s,o);if(locks.layer)o.layer=look.layer;return o}
+
+
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):"",name=i=>cap(i.color+" "+i.type);
 const SL=[["top","Top"],["layer","Layer"],["bottom","Bottom"],["shoes","Shoes"]];
-const ids=o=>SL.map(([s])=>o[s]).filter(Boolean).sort().join();
-const worn=o=>looks.filter(l=>[...l.items].sort().join()===ids(o));
-const lk=l=>`<button class="item" data-look="${l.id}"><span class="ph"><img class="photo" data-f="${esc(l.img)}" alt="Me ${esc(l.pose)} in ${esc(l.items.map(i=>by[i]?name(by[i]):"").filter(Boolean).join(", "))}"></span><span class="cap">${esc(cap(l.pose))}</span></button>`;
-function meV(){$("#cnt").textContent=looks.length?looks.length+(looks.length===1?" look":" looks"):"";$("#m").innerHTML=looks.length?`<div class="chips">${["all",...new Set(looks.map(l=>l.pose))].map(p=>`<button class="chip" data-pose="${esc(p)}" aria-pressed="${p===pose}">${esc(cap(p))}</button>`).join("")}</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(165px,1fr))">${looks.filter(l=>pose==="all"||l.pose===pose).map(lk).join("")}</div>`:`<p>No photos of you wearing outfits yet.</p><p class="mute">Build an outfit, then tap Copy try-on request and paste it into Antigravity. The pictures show up here after the next update.</p>`;watch($("#m"))}
-function lookD(id){const l=looks.find(x=>x.id===id);$("#dd").innerHTML=`<span class="ph" style="max-height:66dvh;aspect-ratio:3/4"><img data-f="${esc(l.img)}" alt="Me ${esc(l.pose)}"></span><h2>What I'm wearing</h2><div class="mini">${l.items.map(i=>by[i]?`<button class="item" data-i="${i}" aria-label="${esc(name(by[i]))}">${pic(by[i])}</button>`:"").join("")}</div><p><button class="btn p" data-open="${l.id}">Open in Outfit</button> <button class="btn" data-x>Close</button></p>`;delete $("#dd").dataset.id;if(!$("#dlg").open)$("#dlg").showModal();$("#dlg").scrollTop=0;watch($("#dd"))}
-const ask=()=>`In C:\\Claude Sandbox\\Virtual Closet, follow TRY-ON-INSTRUCTIONS.md for this outfit, in all three poses (standing, walking, sitting): ${SL.map(([s])=>by[look[s]]?look[s]+" ("+name(by[look[s]])+")":"").filter(Boolean).join(", ")}.`;
-function outfit(){const w=worn(look);$("#m").innerHTML=`${w.length?`<div class="grid" style="max-width:520px;margin:0 auto 14px">${w.map(lk).join("")}</div>`:""}<div class="look">${SL.map(([s,l])=>{const i=by[look[s]];return`<div class="slot">${i?`<button class="item" data-i="${i.id}">${pic(i,locks[s]?'<span class="tag">Locked</span>':"")}</button>`:`<button class="ph empty" data-swap="${s}">${s==="layer"?"Add a layer":"Pick "+l.toLowerCase()}</button>`}<div class="row"><button data-swap="${s}">${i?"Swap":"Pick"}</button><button data-choose="${s}">Choose</button>${i?s==="layer"?`<button data-rm="${s}">Remove</button>`:`<button data-lk="${s}">${locks[s]?"Unlock":"Lock"}</button>`:""}</div></div>`}).join("")}</div>
-<div class="acts"><button class="btn p" data-a="shuffle">New outfit</button><button class="btn" data-a="save">Save outfit</button>${w.length?"":`<button class="btn" data-a="ask">Copy try-on request</button>`}</div><textarea id="askt" readonly hidden rows="5" style="width:100%;max-width:520px;display:block;margin:0 auto;font:inherit;padding:12px;border-radius:10px"></textarea>`;$("#cnt").textContent="";watch($("#m"))}
-function savedV(){$("#cnt").textContent=saved.length?saved.length+" saved":"";$("#m").innerHTML=saved.length?`<div class="saved">${saved.map((o,n)=>`<div class="sv"><div class="im">${SL.map(([s])=>by[o[s]]?pic(by[o[s]]):"").join("")}</div><button class="btn" data-wear="${n}">Open</button> <button class="btn" data-del="${n}">Delete</button></div>`).join("")}</div>`:`<p>No saved outfits yet. Build one in Outfit and tap Save outfit. Saved outfits stay on this device.</p>`;watch($("#m"))}
-function show(v){view=v;document.querySelectorAll("nav button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("#ttl").textContent=v==="closet"?"Closet":v==="outfit"?"Outfit":v==="me"?"On me":"Saved outfits";scrollTo(0,0);
- if(v==="outfit")return outfit();if(v==="saved")return savedV();if(v==="me")return meV();
- const cs=[...CATS,["donate","Donate pile"]];$("#m").innerHTML=`<input type="search" id="q" placeholder="Search color, type or brand" aria-label="Search" value="${esc(q)}"><div class="chips">${cs.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join("")}</div><div class="grid" id="g"></div>`;$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};grid()}
-function detail(id){const i=by[id],pr=["top","bottom","shoes","layer"].filter(s=>s!==i.slot).flatMap(s=>pool(s).map(x=>[score(i,x),x]).sort((a,b)=>b[0]-a[0]).slice(0,s==="layer"?2:3).map(x=>x[1])).slice(0,8);
- $("#dd").innerHTML=`${pic(i)}<h2>${esc(name(i))}</h2><p class="mute">${esc([i.pattern,i.fabric!=="unknown"&&i.fabric,i.condition].filter(Boolean).join(", "))}</p><p>${esc(cap(i.details||""))}</p>
-<div class="verd"><button class="btn" data-vd="keep" aria-pressed="${verd[id]==="keep"}">Keep</button><button class="btn" data-vd="donate" aria-pressed="${verd[id]==="donate"}">Donate</button></div>
-${looks.some(l=>l.items.includes(id))?`<h2>On me</h2><div class="mini" style="margin-bottom:14px">${looks.filter(l=>l.items.includes(id)).slice(0,8).map(lk).join("")}</div>`:""}${i.slot==="other"?"":`<button class="btn p" data-use="${id}">Build an outfit with this</button><h2>Goes with</h2><div class="mini">${pr.map(x=>`<button class="item" data-i="${x.id}" aria-label="${esc(name(x))}">${pic(x)}</button>`).join("")}</div>`}<p><button class="btn" data-x>Close</button></p>`;
- $("#dd").dataset.id=id;if(!$("#dlg").open)$("#dlg").showModal();$("#dlg").scrollTop=0;watch($("#dd"))}
-function choose(s){$("#dd").innerHTML=`<h2>Choose ${s==="shoes"?"shoes":"a "+s}</h2><div class="mini" style="grid-template-columns:repeat(3,1fr)">${pool(s).map(i=>[total(i,{...look,[s]:null}),i]).sort((a,b)=>b[0]-a[0]).map(([,i])=>`<button class="item" data-put="${s}:${i.id}" aria-label="${esc(name(i))}">${pic(i)}</button>`).join("")||"<p>Nothing in this group yet.</p>"}</div><p><button class="btn" data-x>Close</button></p>`;$("#dlg").showModal();watch($("#dd"))}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===$("#dlg"))return $("#dlg").close();if(!b)return;const d=b.dataset;
- if(d.v==="lock"){LS.del("k");location.reload()}else if(d.v)show(d.v);else if(d.c){cat=d.c;show("closet")}else if(d.i)detail(d.i);else if(d.look)lookD(d.look);else if(d.pose){pose=d.pose;meV()}else if(d.open){const l=looks.find(x=>x.id===d.open);look={};locks={};l.items.forEach(i=>by[i]&&(look[by[i].slot]=i));$("#dlg").close();show("outfit")}else if(d.a==="ask"){const t=$("#askt");t.value=ask();const f=()=>{t.hidden=false;t.focus();t.select()};navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>b.textContent="Copied",f):f()}else if("x"in d)$("#dlg").close();
- else if(d.vd){const id=$("#dd").dataset.id;verd[id]===d.vd?delete verd[id]:verd[id]=d.vd;LS.set("verd",JSON.stringify(verd));detail(id);if(view==="closet")grid()}
- else if(d.use){const i=by[d.use];locks={[i.slot]:true};look={[i.slot]:i.id};look=make();$("#dlg").close();show("outfit")}
- else if(d.swap){const o={...look,[d.swap]:null};look[d.swap]=pick(d.swap,o,look[d.swap])??look[d.swap];locks[d.swap]=false;outfit()}
- else if(d.choose)choose(d.choose);else if(d.put){const[s,id]=d.put.split(":");look[s]=id;$("#dlg").close();outfit()}
- else if(d.rm){delete look[d.rm];outfit()}else if(d.lk){locks[d.lk]=!locks[d.lk];outfit()}
- else if(d.a==="shuffle"){look=make();outfit()}else if(d.a==="save"){saved.unshift({...look});LS.set("saved",JSON.stringify(saved));b.textContent="Saved";b.disabled=true}
- else if(d.wear){look={...saved[d.wear]};locks={};show("outfit")}else if(d.del){saved.splice(d.del,1);LS.set("saved",JSON.stringify(saved));savedV()}});
+const ids=()=>[...SL.map(([s])=>draft[s]).filter(Boolean),...extras];
+const has=id=>ids().includes(id);
+function put(id){const i=by[id];if(!i)return;if(i.slot==="other"){if(!extras.includes(id))extras.push(id)}else draft[i.slot]=id}
+function drop(id){extras=extras.filter(x=>x!==id);for(const s in draft)if(draft[s]===id){delete draft[s];delete locks[s]}}
+const im=(i,extra="")=>`<img data-f="${esc(i.img||i.orig)}" class="${i.img?"":"orig-fallback"}" alt="${esc(name(i))}" ${extra}>`;
+const same=l=>[...l.items].sort().join()===ids().sort().join();
+const lookCard=l=>`<button class="look-card" data-look="${esc(l.id)}"><img data-f="${esc(l.img)}" alt="Me ${esc(l.pose)} in ${esc(l.items.map(i=>by[i]?name(by[i]):"").filter(Boolean).join(", "))}"><span>${esc(cap(l.pose))}</span></button>`;
+function persist(){LS.set("draft",JSON.stringify(ids()));LS.set("saved",JSON.stringify(saved));$("#navOutfitCount").textContent=ids().length}
+const flabel=f=>FORMALITY_LABELS[f]?.split(" · ")[1]||f;
+function chips(box,vals,k,lab){const b=$(box);b.innerHTML=vals.map((v,n)=>`<button class="chip" data-n="${n}" aria-pressed="false">${esc(lab(v))}</button>`).join("");b.onclick=e=>{const c=e.target.closest("button");if(!c)return;const v=vals[c.dataset.n];state[k]=state[k]===v?null:v;sync();grid()};b._sync=()=>[...b.children].forEach((c,n)=>{const on=vals[n]===state[k];c.classList.toggle("active",on);c.setAttribute("aria-pressed",on)})}
+function sync(){for(const b of["#colorSwatches","#formalityChips","#seasonChips","#patternChips","#categoryBar"])$(b)._sync();document.querySelectorAll("[data-flag]").forEach(c=>c.checked=state[c.dataset.flag])}
+function init(){const n={};items.forEach(i=>n[i.category]=(n[i.category]||0)+1);
+ $("#navTotalCount").textContent=items.length;$("#navMeCount").textContent=looks.length;persist();
+ $("#heroStats").innerHTML=[["Total Pieces",items.length],["Tops",n.top||0],["Activewear",n.activewear||0],["Bottoms",n.bottom||0],["Suits & Formal",n.suit_formal||0],["Shoes",n.footwear||0]].map(([l,v])=>`<div class="stat"><div class="stat-val">${v}</div><div class="stat-label">${esc(l)}</div></div>`).join("");
+ const cats=["all",...Object.keys(n).sort((a,b)=>n[b]-n[a])],cb=$("#categoryBar");
+ cb.innerHTML=cats.map(c=>`<button class="cat-btn" data-cat="${c}">${esc(CATEGORY_LABELS[c]||c)} (${c==="all"?items.length:n[c]})</button>`).join("");
+ cb.onclick=e=>{const b=e.target.closest("[data-cat]");if(b){state.category=b.dataset.cat;sync();grid()}};cb._sync=()=>[...cb.children].forEach(b=>b.classList.toggle("active",b.dataset.cat===state.category));
+ const fams=Object.keys(FAMILY_HEX).filter(f=>items.some(i=>colorFamily(i.color)===f)),sw=$("#colorSwatches");
+ sw.innerHTML=fams.map(f=>`<button class="swatch-btn" title="${esc(f)}" aria-label="${esc(f)}" data-fam="${esc(f)}" style="background:${FAMILY_HEX[f]}"></button>`).join("");
+ sw.onclick=e=>{const b=e.target.closest("[data-fam]");if(b){state.colorFamily=state.colorFamily===b.dataset.fam?null:b.dataset.fam;sync();grid()}};sw._sync=()=>[...sw.children].forEach(b=>{const on=b.dataset.fam===state.colorFamily;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on)});
+ chips("#formalityChips",[1,2,3,4,5],"formality",f=>FORMALITY_LABELS[f]);chips("#seasonChips",["all","warm","cold"],"season",s=>s==="all"?"All Seasons":cap(s));chips("#patternChips",["Solid","Graphic","Striped","Plaid / Check","Other"],"pattern",p=>p);
+ $("#searchInput").oninput=e=>{state.search=e.target.value;if($("#closetView").hidden)go("closet");else grid()};
+ $("#sortSelect").onchange=e=>{state.sort=e.target.value;grid()};
+ document.querySelectorAll("[data-flag]").forEach(c=>c.onchange=()=>{state[c.dataset.flag]=c.checked;grid()});
+ $("#moreBtn").onclick=()=>{const o=$("#filters").classList.toggle("open");$("#moreBtn").textContent=o?"Fewer filters":"More filters";$("#moreBtn").setAttribute("aria-expanded",o)};
+ $("#clearAllBtn").onclick=()=>{Object.assign(state,{category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false});$("#searchInput").value="";sync();grid()};
+ sync()}
+function list(){const q=state.search.trim().toLowerCase(),F=Object.keys(FAMILY_HEX);
+ const l=items.filter(i=>(state.category==="all"||i.category===state.category)&&(!state.colorFamily||colorFamily(i.color)===state.colorFamily)&&(!state.formality||i.formality===state.formality)&&(!state.season||i.seasons===state.season)&&(!state.pattern||patternGroup(i.pattern)===state.pattern)&&(!state.onlySpoken||i.notes)&&(!state.onlyDuplicates||i.dup||items.some(x=>x.dup===i.id))&&(!state.onlyKeep||verd[i.id]==="keep")&&(!state.onlyDonate||verd[i.id]==="donate")&&(!q||[i.id,i.type,i.color,i.color2,i.pattern,i.fabric,i.details,i.notes,CATEGORY_LABELS[i.category]].join(" ").toLowerCase().includes(q)));
+ const s=state.sort,id=(a,b)=>a.id.localeCompare(b.id);
+ if(s==="formality-desc")l.sort((a,b)=>b.formality-a.formality||id(a,b));else if(s==="formality-asc")l.sort((a,b)=>a.formality-b.formality||id(a,b));else if(s==="type-asc")l.sort((a,b)=>a.type.localeCompare(b.type)||id(a,b));else if(s==="color-asc")l.sort((a,b)=>F.indexOf(colorFamily(a.color))-F.indexOf(colorFamily(b.color))||a.color.localeCompare(b.color)||id(a,b));return l}
+function grid(){const l=list();$("#resultCount").textContent=`Showing ${l.length} of ${items.length} items`;let last;
+ $("#closetGrid").innerHTML=l.map(i=>{let h="";const f=colorFamily(i.color);if(state.sort==="color-asc"&&f!==last){last=f;h=`<h2 class="color-head"><span class="mini-dot" style="background:${FAMILY_HEX[f]}"></span><span style="font-weight:700;color:var(--text);font-size:15px">${esc(f)}</span><span>${l.filter(x=>colorFamily(x.color)===f).length}</span></h2>`}
+ const on=has(i.id),v=verd[i.id];return h+`<article class="item-card" data-open="${i.id}" tabindex="0"><div class="card-media">${im(i)}<div class="card-badges">${v?`<span class="badge badge-${v}">${cap(v)}</span>`:""}${i.notes?'<span class="badge badge-accent">Spoken Note</span>':""}${i.dup?`<span class="badge">Near Dup of #${i.dup}</span>`:""}</div><button class="quick-add-btn ${on?"in-outfit":""}" data-tog="${i.id}">${on?"✓ In Outfit":"+ Add to Outfit"}</button></div>
+<div class="card-meta-top"><div class="color-row"><span class="mini-dot" style="background:${colorToHex(i.color)}"></span><span>${esc(i.color)}</span></div><span class="item-id">#${i.id}</span></div><div class="card-title">${esc(i.type)}</div><div class="card-sub"><span>${esc(CATEGORY_LABELS[i.category]||i.category)}</span><span>·</span><span>${esc(flabel(i.formality))}</span></div>${i.notes?`<div class="card-note">“${esc(i.notes)}”</div>`:""}</article>`}).join("")||`<div style="grid-column:1/-1;padding:48px 0;color:var(--text-muted)">No items match these filters. Reset All brings everything back.</div>`;watch($("#closetGrid"))}
+let shown;function photo(i,orig){const m=$("#modalImg"),f=orig||!i.img?i.orig:i.img;shown=f;m.removeAttribute("src");m.alt=name(i);m.className=orig||!i.img?"orig-fallback":"";m.dataset.f=f;load(m).then(async()=>{if(shown!==f&&urls[shown])m.src=await urls[shown]});$("#btnStudio").classList.toggle("active",!orig);$("#btnOriginal").classList.toggle("active",!!orig)}
+function openM(){$("#itemModal").classList.add("open");$("#modal").scrollTop=0;document.body.style.overflow="hidden";watch($("#modalBody"))}
+function closeM(){$("#itemModal").classList.remove("open");document.body.style.overflow=""}
+function detail(id){const i=by[id];if(!i)return;$("#modal").classList.remove("wide");$("#photoToggle").style.display=i.img&&i.orig?"flex":"none";$("#btnStudio").onclick=()=>photo(i,false);$("#btnOriginal").onclick=()=>photo(i,true);photo(i,false);
+ const pr=["top","bottom","shoes","layer"].filter(s=>s!==i.slot).flatMap(s=>pool(s).map(x=>[score(i,x),x]).sort((a,b)=>b[0]-a[0]).slice(0,s==="layer"?2:3).map(x=>x[1])).slice(0,8);
+ const on=has(id),dups=[...(i.dup?[i.dup]:[]),...items.filter(x=>x.dup===id).map(x=>x.id)].filter(x=>by[x]),mine=looks.filter(l=>l.items.includes(id));
+ const sp=(l,v)=>`<div><div class="spec-label">${l}</div><div class="spec-val">${v}</div></div>`;
+ $("#modalBody").innerHTML=`<div class="modal-kicker">#${i.id} · ${esc(CATEGORY_LABELS[i.category]||i.category)}${i.frame?` · Video ${esc(i.frame)}`:""}</div><h2 class="modal-title">${esc(name(i))}</h2>${i.notes?`<div class="spoken-box"><strong>Spoken note:</strong> “${esc(i.notes)}”</div>`:""}<p class="details-text">${esc(cap(i.details)||"No additional details recorded.")}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ${on?"btn-accent":"btn-primary"}" data-tog="${id}" data-re="1">${on?"✓ In Outfit":"+ Add to Outfit"}</button>${i.slot==="other"?"":`<button class="btn" data-around="${id}">Build outfit around this</button>`}<button class="btn ${verd[id]==="keep"?"btn-primary":""}" data-vd="keep" data-id="${id}" aria-pressed="${verd[id]==="keep"}">Keep</button><button class="btn ${verd[id]==="donate"?"btn-primary":""}" data-vd="donate" data-id="${id}" aria-pressed="${verd[id]==="donate"}">Donate</button>${dups.map(d=>`<button class="btn" data-open="${d}">Near Dup #${d}</button>`).join("")}</div>
+<div class="specs-grid">${sp("Primary Color",esc(i.color))}${sp("Secondary Colors",esc(i.color2||"None"))}${sp("Pattern",esc(i.pattern))}${sp("Fabric",esc(i.fabric))}${sp("Formality",`${esc(flabel(i.formality))} <span class="formality-bars">${[1,2,3,4,5].map(n=>`<span class="f-bar ${n<=i.formality?"on":""}"></span>`).join("")}</span>`)}${sp("Season",esc(i.seasons))}${sp("Condition",esc(i.condition))}</div>
+${mine.length?`<div class="pairings-section"><h3>On Me</h3><div class="pairings-row">${mine.slice(0,8).map(lookCard).join("")}</div></div>`:""}
+${i.slot==="other"?"":`<div class="pairings-section"><h3>Pairs Well With</h3><div class="pairings-row">${pr.map(p=>`<button class="pair-card" data-open="${p.id}">${im(p)}<div class="pair-card-label">${esc(name(p))}</div></button>`).join("")}</div></div>`}`;openM()}
+function choose(s){$("#modal").classList.add("wide");$("#modalBody").innerHTML=`<h2 class="modal-title">Choose ${s==="shoes"?"shoes":"a "+s}</h2><div class="pick-grid">${pool(s).map(i=>[total(i,{...draft,[s]:null}),i]).sort((a,b)=>b[0]-a[0]).map(([,i])=>`<button class="pick" data-put="${i.id}">${im(i)}<span>${esc(name(i))}</span></button>`).join("")}</div>`;openM()}
+function lookD(id){const l=looks.find(x=>x.id===id);$("#modal").classList.remove("wide");$("#photoToggle").style.display="none";const m=$("#modalImg");shown=l.img;m.removeAttribute("src");m.className="";m.alt="Me "+l.pose;m.dataset.f=l.img;load(m);
+ $("#modalBody").innerHTML=`<div class="modal-kicker">On me · ${esc(l.pose)}</div><h2 class="modal-title">What I'm wearing</h2><div class="pairings-row">${l.items.filter(i=>by[i]).map(i=>`<button class="pair-card" data-open="${i}">${im(by[i])}<div class="pair-card-label">${esc(name(by[i]))}</div></button>`).join("")}</div><p style="margin-top:18px"><button class="btn btn-primary" data-wear="${esc(l.items.join())}">Open in Outfit Builder</button></p>`;openM()}
+/* generator: stays near the occasion, respects locks */
+function fits(i,f){if(/novelty|jersey/.test(i.type))return false;if(!f)return true;if(f===1)return i.formality<=1||(i.formality===2&&i.category==="activewear");if(f>=4)return i.formality>=3;return Math.abs(i.formality-f)<=(f===2?0:1)&&!(f===3&&i.formality<2)&&i.category!=="activewear"}
+function best(s,o,f,not){let p=pool(s).filter(i=>i.id!==not);const m=p.filter(i=>fits(i,f));if(m.length)p=m;return p.map(i=>[total(i,o)+Math.random()*4,i]).sort((a,b)=>b[0]-a[0])[0]?.[1].id}
+let occ=null;function gen(f){occ=f;const o={};for(const s in locks)if(locks[s]&&draft[s])o[s]=draft[s];if(f>=4&&!o.layer){const p=pool("layer").filter(i=>/blazer|jacket/.test(i.type)&&fits(i,f));if(p.length)o.layer=p[Math.random()*p.length|0].id}
+ if(!o.top){let p=pool("top").filter(i=>fits(i,f));if(!p.length)p=pool("top");o.top=o.layer||o.bottom||o.shoes?best("top",o,f):p[Math.random()*p.length|0].id}for(const s of["bottom","shoes"])o[s]??=best(s,o,f);draft=o;extras=[];persist();outfit()}
+function outfit(){$("#draftSlots").innerHTML=SL.map(([s,l])=>{const i=by[draft[s]];return`<div class="outfit-slot-card">${i?`<button class="slot-remove" data-drop="${i.id}" aria-label="Remove ${esc(name(i))}">&times;</button>${im(i,`data-open="${i.id}"`)}<div class="outfit-slot-info"><div class="slot-lab">${l}</div><div class="slot-name">${esc(name(i))}</div></div>`:`<button class="slot-empty" data-choose="${s}">+ ${s==="shoes"?"Add shoes":"Add a "+s}</button>`}<div class="slot-acts">${i?`<button data-swap="${s}">Swap</button><button data-choose="${s}">Choose</button><button data-lk="${s}" class="${locks[s]?"on":""}" aria-pressed="${!!locks[s]}">${locks[s]?"Locked":"Lock"}</button>`:`<button data-swap="${s}">Pick for me</button>`}</div></div>`}).join("")+extras.map(id=>by[id]).filter(Boolean).map(i=>`<div class="outfit-slot-card"><button class="slot-remove" data-drop="${i.id}" aria-label="Remove ${esc(name(i))}">&times;</button>${im(i,`data-open="${i.id}"`)}<div class="outfit-slot-info"><div class="slot-lab">Extra</div><div class="slot-name">${esc(name(i))}</div></div></div>`).join("");
+ const w=looks.filter(same);$("#draftLooks").innerHTML=w.length?`<h2 style="margin-top:22px">On Me</h2><div class="look-grid">${w.map(lookCard).join("")}</div>`:"";$("#askBtn").hidden=!!w.length||!ids().length;$("#askBtn").textContent="Copy try-on request";$("#askt").hidden=true;
+ $("#savedOutfitsGrid").innerHTML=saved.map((o,n)=>{const l=o.ids.map(i=>by[i]).filter(Boolean);return`<div class="saved-outfit-card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(o.name)}</strong><button class="clear-link" data-del="${n}">Remove</button></div><div class="saved-thumbs">${l.map(i=>im(i,`data-open="${i.id}"`)).join("")}</div><button class="btn" data-wear="${l.map(i=>i.id).join()}">Open</button></div>`}).join("")||`<div style="color:var(--text-muted);font-size:13px;padding:12px 0">No saved outfits yet. Saved outfits stay on this device.</div>`;watch($("#outfitView"))}
+function meV(){const l=looks.filter(x=>pose==="all"||x.pose===pose);$("#meView").innerHTML=`<h1>On Me</h1>`+(looks.length?`<p class="lead">Your outfits, on you.</p><div class="chip-list">${["all",...new Set(looks.map(x=>x.pose))].map(p=>`<button class="chip ${p===pose?"active":""}" data-pose="${esc(p)}">${esc(cap(p))}</button>`).join("")}</div><div class="look-grid">${l.map(lookCard).join("")}</div>`:`<p class="lead">Gemini is making the first pictures of you from your videos. They'll show here once they're added to the site.</p>`);watch($("#meView"))}
+function go(v){document.querySelectorAll(".nav-tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));$("#closetView").hidden=v!=="closet";$("#outfitView").hidden=v!=="outfits";$("#meView").hidden=v!=="me";scrollTo(0,0);v==="closet"?grid():v==="outfits"?outfit():meV()}
+const refresh=()=>{persist();if(!$("#outfitView").hidden)outfit();else if(!$("#closetView").hidden){const y=scrollY;grid();scrollTo(0,y)}};
+document.addEventListener("click",e=>{if(e.target.id==="itemModal")return closeM();const b=e.target.closest("[data-tog],[data-open],[data-view],[data-act],[data-gen],[data-vd],[data-around],[data-put],[data-look],[data-wear],[data-drop],[data-swap],[data-choose],[data-lk],[data-del],[data-pose],#modalCloseBtn");if(!b)return;const d=b.dataset;
+ if(b.id==="modalCloseBtn")closeM();else if(d.tog){has(d.tog)?drop(d.tog):put(d.tog);refresh();if(d.re)detail(d.tog)}
+ else if(d.open)detail(d.open);else if(d.view)go(d.view);else if(d.gen)gen(+d.gen);
+ else if(d.vd){verd[d.id]===d.vd?delete verd[d.id]:verd[d.id]=d.vd;LS.set("verd",JSON.stringify(verd));detail(d.id);refresh()}
+ else if(d.around){const i=by[d.around];draft={[i.slot]:i.id};locks={[i.slot]:true};closeM();gen(Math.min(4,i.formality));go("outfits")}
+ else if(d.put){put(d.put);closeM();refresh()}else if(d.look)lookD(d.look);else if(d.wear){draft={};extras=[];locks={};d.wear.split(",").forEach(put);closeM();persist();go("outfits")}
+ else if(d.drop){drop(d.drop);refresh()}else if(d.swap){const s=d.swap,n=best(s,{...draft,[s]:null},occ,draft[s]);if(n)draft[s]=n;locks[s]=false;refresh()}
+ else if(d.choose)choose(d.choose);else if(d.lk){locks[d.lk]=!locks[d.lk];outfit()}else if(d.del){saved.splice(+d.del,1);refresh()}
+ else if(d.pose){pose=d.pose;meV()}else if(d.act==="lock"){LS.del("k");location.reload()}
+ else if(d.act==="clear"){draft={};extras=[];locks={};refresh()}
+ else if(d.act==="save"){if(!ids().length)return;saved.unshift({name:$("#outfitNameInput").value.trim()||"Outfit "+(saved.length+1),ids:ids()});$("#outfitNameInput").value="";refresh()}
+ else if(d.act==="ask"){const t=$("#askt");t.value=`In C:\\Claude Sandbox\\Virtual Closet, follow TRY-ON-INSTRUCTIONS.md for this outfit, in all three poses (standing, walking, sitting): ${ids().map(i=>i+" ("+name(by[i])+")").join(", ")}.`;const f=()=>{t.hidden=false;t.focus();t.select()};navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>b.textContent="Copied",f):f()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();if(e.key==="Enter"&&e.target.matches(".item-card"))detail(e.target.dataset.open)});
 (async()=>{const k=LS.get("k");if(k)try{await start(b64(k))}catch(x){if(x.name==="OperationError")LS.del("k")}})();
+
 </script></body></html>
