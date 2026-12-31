@@ -839,6 +839,8 @@ button,input,select{font-family:inherit;color:inherit}
 .pair-card{background:#fff;padding:0;text-align:left}.pair-card img{object-fit:contain}
 #askt{width:100%;margin-top:12px;padding:12px;font-size:14px;border:1px solid var(--border);border-radius:var(--radius)}
 .more-btn{display:none}
+.count-badge{position:absolute;top:8px;right:8px;background:#111;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;pointer-events:none}
+.pair-card[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
 .buy-card{border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px}
 .buy-card h2{text-transform:none;letter-spacing:0;font-size:18px}.buy-head{display:flex;gap:10px;align-items:center;margin-bottom:6px}
 .buy-card p{font-size:14px;max-width:68ch}.buy-tip{color:var(--text-muted);margin-top:4px}
@@ -901,12 +903,12 @@ aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;
 <div class="filter-group extra"><div class="filter-header"><span>Pattern</span></div><div class="chip-list" id="patternChips"></div></div>
 <div class="filter-group extra"><div class="filter-header"><span>Quick Filters</span></div>
 <label class="checkbox-row"><input type="checkbox" data-flag="onlySpoken" /><span>Has spoken notes</span></label>
-<label class="checkbox-row"><input type="checkbox" data-flag="onlyDuplicates" /><span>Near duplicates only</span></label>
+<label class="checkbox-row"><input type="checkbox" data-flag="onlyDuplicates" /><span>More than one</span></label>
 <label class="checkbox-row"><input type="checkbox" data-flag="onlyKeep" /><span>Marked keep</span></label>
 <label class="checkbox-row"><input type="checkbox" data-flag="onlyDonate" /><span>Donate pile</span></label></div>
 </aside>
 <section><div class="grid-toolbar"><div class="result-count" id="resultCount"></div>
-<select class="sort-select" id="sortSelect" aria-label="Sort"><option value="id-asc">Order in video</option><option value="color-asc">Grouped by color</option><option value="type-asc">Type: A to Z</option><option value="formality-desc">Formality: high to low</option><option value="formality-asc">Formality: low to high</option></select></div>
+<select class="sort-select" id="sortSelect" aria-label="Sort"><option value="formality-desc" selected>Formality: high to low</option><option value="formality-asc">Formality: low to high</option><option value="color-asc">Grouped by color</option><option value="type-asc">Type: A to Z</option><option value="id-asc">Order in video</option></select></div>
 <div class="closet-grid" id="closetGrid"></div></section>
 </main></div>
 <div class="view" id="outfitView" hidden>
@@ -926,7 +928,7 @@ aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;
 
 <script>
 "use strict";
-const META={"salt": "2Z/sa2cla5oV7SR3tvZikA==", "iter": 600000, "data": "d/e283424c00365e76.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const META={"salt": "0KoioYZ66wVAlkDW2TUDiQ==", "iter": 600000, "data": "d/e3cbb02b5fbd3805.bin"},$=s=>document.querySelector(s),te=new TextEncoder,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),mem={};
 const LS={get(k){try{return localStorage.getItem("closet."+k)}catch{return mem[k]??null}},set(k,v){mem[k]=v;try{localStorage.setItem("closet."+k,v)}catch{}},del(k){delete mem[k];try{localStorage.removeItem("closet."+k)}catch{}}};
 const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
@@ -1015,12 +1017,12 @@ const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
 
 
 let wish=[],ws={},showHid=false,key,items=[],looks=[],by={},verd={},saved=[],draft={},locks={},extras=[],pose="all";const urls={};
-const state={category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",sort:"id-asc",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false};
+const state={category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",sort:"formality-desc",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false};
 const open_=async(buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
 const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
 async function start(raw){key=await imp(raw);const r=await fetch(META.data);if(!r.ok)throw Error("net");
  const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;wish=o.wish||[];ws=J("wish",{});
- items.forEach(i=>by[i.id]=i);verd=J("verd",{});saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
+ items.forEach(i=>{by[i.id]=i;i.also.forEach(m=>by[m.id]=i)});verd=J("verd",{});for(const k in verd){const i=by[k];if(i&&i.id!==k){verd[i.id]??=verd[k];delete verd[k]}}saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
  const d=J("draft",[]);d.forEach(put);
  $("#lock").hidden=true;$("#app").hidden=false;init();go("closet")}
 
@@ -1048,7 +1050,7 @@ const cap=s=>s?s[0].toUpperCase()+s.slice(1):"",name=i=>cap(i.color+" "+i.type);
 const SL=[["top","Top"],["layer","Layer"],["bottom","Bottom"],["shoes","Shoes"]];
 const ids=()=>[...SL.map(([s])=>draft[s]).filter(Boolean),...extras];
 const has=id=>ids().includes(id);
-function put(id){const i=by[id];if(!i)return;if(i.slot==="other"){if(!extras.includes(id))extras.push(id)}else draft[i.slot]=id}
+function put(id){const i=by[id];if(!i)return;id=i.id;if(i.slot==="other"){if(!extras.includes(id))extras.push(id)}else draft[i.slot]=id}
 function drop(id){extras=extras.filter(x=>x!==id);for(const s in draft)if(draft[s]===id){delete draft[s];delete locks[s]}}
 const im=(i,extra="")=>`<img data-f="${esc(i.img||i.orig)}" class="${i.img?"":"orig-fallback"}" alt="${esc(name(i))}" ${extra}>`;
 const same=l=>[...l.items].sort().join()===ids().sort().join();
@@ -1057,11 +1059,11 @@ function persist(){LS.set("draft",JSON.stringify(ids()));LS.set("saved",JSON.str
 const flabel=f=>FORMALITY_LABELS[f]?.split(" · ")[1]||f;
 function chips(box,vals,k,lab){const b=$(box);b.innerHTML=vals.map((v,n)=>`<button class="chip" data-n="${n}" aria-pressed="false">${esc(lab(v))}</button>`).join("");b.onclick=e=>{const c=e.target.closest("button");if(!c)return;const v=vals[c.dataset.n];state[k]=state[k]===v?null:v;sync();grid()};b._sync=()=>[...b.children].forEach((c,n)=>{const on=vals[n]===state[k];c.classList.toggle("active",on);c.setAttribute("aria-pressed",on)})}
 function sync(){for(const b of["#colorSwatches","#formalityChips","#seasonChips","#patternChips","#categoryBar"])$(b)._sync();document.querySelectorAll("[data-flag]").forEach(c=>c.checked=state[c.dataset.flag])}
-function init(){const n={};items.forEach(i=>n[i.category]=(n[i.category]||0)+1);
- $("#navTotalCount").textContent=items.length;$("#navMeCount").textContent=looks.length;$("#navBuyCount").textContent=live().length;persist();
- $("#heroStats").innerHTML=[["Total Pieces",items.length],["Tops",n.top||0],["Activewear",n.activewear||0],["Bottoms",n.bottom||0],["Suits & Formal",n.suit_formal||0],["Shoes",n.footwear||0]].map(([l,v])=>`<div class="stat"><div class="stat-val">${v}</div><div class="stat-label">${esc(l)}</div></div>`).join("");
+function init(){const n={};items.forEach(i=>n[i.category]=(n[i.category]||0)+i.count);
+ const all=items.reduce((t,i)=>t+i.count,0);$("#navTotalCount").textContent=all;$("#navMeCount").textContent=looks.length;$("#navBuyCount").textContent=live().length;persist();
+ $("#heroStats").innerHTML=[["Total Pieces",all],["Tops",n.top||0],["Activewear",n.activewear||0],["Bottoms",n.bottom||0],["Suits & Formal",n.suit_formal||0],["Shoes",n.footwear||0]].map(([l,v])=>`<div class="stat"><div class="stat-val">${v}</div><div class="stat-label">${esc(l)}</div></div>`).join("");
  const cats=["all",...Object.keys(n).sort((a,b)=>n[b]-n[a])],cb=$("#categoryBar");
- cb.innerHTML=cats.map(c=>`<button class="cat-btn" data-cat="${c}">${esc(CATEGORY_LABELS[c]||c)} (${c==="all"?items.length:n[c]})</button>`).join("");
+ cb.innerHTML=cats.map(c=>`<button class="cat-btn" data-cat="${c}">${esc(CATEGORY_LABELS[c]||c)} (${c==="all"?all:n[c]})</button>`).join("");
  cb.onclick=e=>{const b=e.target.closest("[data-cat]");if(b){state.category=b.dataset.cat;sync();grid()}};cb._sync=()=>[...cb.children].forEach(b=>b.classList.toggle("active",b.dataset.cat===state.category));
  const fams=Object.keys(FAMILY_HEX).filter(f=>items.some(i=>colorFamily(i.color)===f)),sw=$("#colorSwatches");
  sw.innerHTML=fams.map(f=>`<button class="swatch-btn" title="${esc(f)}" aria-label="${esc(f)}" data-fam="${esc(f)}" style="background:${FAMILY_HEX[f]}"></button>`).join("");
@@ -1074,23 +1076,23 @@ function init(){const n={};items.forEach(i=>n[i.category]=(n[i.category]||0)+1);
  $("#clearAllBtn").onclick=()=>{Object.assign(state,{category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false});$("#searchInput").value="";sync();grid()};
  sync()}
 function list(){const q=state.search.trim().toLowerCase(),F=Object.keys(FAMILY_HEX);
- const l=items.filter(i=>(state.category==="all"||i.category===state.category)&&(!state.colorFamily||colorFamily(i.color)===state.colorFamily)&&(!state.formality||i.formality===state.formality)&&(!state.season||i.seasons===state.season)&&(!state.pattern||patternGroup(i.pattern)===state.pattern)&&(!state.onlySpoken||i.notes)&&(!state.onlyDuplicates||i.dup||items.some(x=>x.dup===i.id))&&(!state.onlyKeep||verd[i.id]==="keep")&&(!state.onlyDonate||verd[i.id]==="donate")&&(!q||(h=>q.split(/\s+/).every(t=>h.includes(t)))([i.id,i.type,i.color,i.color2,i.pattern,i.fabric,i.details,i.notes,CATEGORY_LABELS[i.category]].join(" ").toLowerCase())));
+ const l=items.filter(i=>(state.category==="all"||i.category===state.category)&&(!state.colorFamily||colorFamily(i.color)===state.colorFamily)&&(!state.formality||i.formality===state.formality)&&(!state.season||i.seasons===state.season)&&(!state.pattern||patternGroup(i.pattern)===state.pattern)&&(!state.onlySpoken||i.notes)&&(!state.onlyDuplicates||i.count>1)&&(!state.onlyKeep||verd[i.id]==="keep")&&(!state.onlyDonate||verd[i.id]==="donate")&&(!q||(h=>q.split(/\s+/).every(t=>h.includes(t)))([i.id,...i.also.map(m=>m.id+" "+m.type+" "+m.color+" "+m.details),i.type,i.color,i.color2,i.pattern,i.fabric,i.details,i.notes,CATEGORY_LABELS[i.category]].join(" ").toLowerCase())));
  const s=state.sort,id=(a,b)=>a.id.localeCompare(b.id);
  if(s==="formality-desc")l.sort((a,b)=>b.formality-a.formality||id(a,b));else if(s==="formality-asc")l.sort((a,b)=>a.formality-b.formality||id(a,b));else if(s==="type-asc")l.sort((a,b)=>a.type.localeCompare(b.type)||id(a,b));else if(s==="color-asc")l.sort((a,b)=>F.indexOf(colorFamily(a.color))-F.indexOf(colorFamily(b.color))||a.color.localeCompare(b.color)||id(a,b));return l}
-function grid(){const l=list();$("#resultCount").textContent=`Showing ${l.length} of ${items.length} items`;let last;
+function grid(){const l=list();$("#resultCount").textContent=`${l.length} ${l.length===1?"style":"styles"}, ${l.reduce((t,i)=>t+i.count,0)} pieces`;let last;
  $("#closetGrid").innerHTML=l.map(i=>{let h="";const f=colorFamily(i.color);if(state.sort==="color-asc"&&f!==last){last=f;h=`<h2 class="color-head"><span class="mini-dot" style="background:${FAMILY_HEX[f]}"></span><span style="font-weight:700;color:var(--text);font-size:15px">${esc(f)}</span><span>${l.filter(x=>colorFamily(x.color)===f).length}</span></h2>`}
- const on=has(i.id),v=verd[i.id];return h+`<article class="item-card" data-open="${i.id}" tabindex="0"><div class="card-media">${im(i)}<div class="card-badges">${v?`<span class="badge badge-${v}">${cap(v)}</span>`:""}${i.notes?'<span class="badge badge-accent">Spoken Note</span>':""}${i.dup?`<span class="badge">Near Dup of #${i.dup}</span>`:""}</div><button class="quick-add-btn ${on?"in-outfit":""}" data-tog="${i.id}">${on?"✓ In Outfit":"+ Add to Outfit"}</button></div>
+ const on=has(i.id),v=verd[i.id];return h+`<article class="item-card" data-open="${i.id}" tabindex="0"><div class="card-media">${im(i)}<div class="card-badges">${v?`<span class="badge badge-${v}">${cap(v)}</span>`:""}${i.notes?'<span class="badge badge-accent">Spoken Note</span>':""}</div>${i.count>1?`<span class="count-badge" title="You have ${i.count}">×${i.count}</span>`:""}<button class="quick-add-btn ${on?"in-outfit":""}" data-tog="${i.id}">${on?"✓ In Outfit":"+ Add to Outfit"}</button></div>
 <div class="card-meta-top"><div class="color-row"><span class="mini-dot" style="background:${colorToHex(i.color)}"></span><span>${esc(i.color)}</span></div><span class="item-id">#${i.id}</span></div><div class="card-title">${esc(i.type)}</div><div class="card-sub"><span>${esc(CATEGORY_LABELS[i.category]||i.category)}</span><span>·</span><span>${esc(flabel(i.formality))}</span></div>${i.notes?`<div class="card-note">“${esc(i.notes)}”</div>`:""}</article>`}).join("")||`<div style="grid-column:1/-1;padding:48px 0;color:var(--text-muted)">No items match these filters. Reset All brings everything back.</div>`;watch($("#closetGrid"))}
 let shown;function photo(i,orig){const m=$("#modalImg"),f=orig||!i.img?i.orig:i.img;shown=f;m.removeAttribute("src");m.alt=name(i);m.className=orig||!i.img?"orig-fallback":"";m.dataset.f=f;load(m).then(async()=>{if(shown!==f&&urls[shown])m.src=await urls[shown]});$("#btnStudio").classList.toggle("active",!orig);$("#btnOriginal").classList.toggle("active",!!orig)}
 function openM(){$("#itemModal").classList.add("open");$("#modal").scrollTop=0;document.body.style.overflow="hidden";watch($("#modalBody"))}
 function closeM(){$("#itemModal").classList.remove("open");document.body.style.overflow=""}
-function detail(id){const i=by[id];if(!i)return;$("#modal").classList.remove("wide");$("#photoToggle").style.display=i.img&&i.orig?"flex":"none";$("#btnStudio").onclick=()=>photo(i,false);$("#btnOriginal").onclick=()=>photo(i,true);photo(i,false);
+function detail(id){const i=by[id];if(!i)return;$("#modal").classList.remove("wide");$("#photoToggle").style.display=i.img&&i.orig?"flex":"none";const mem=[i,...i.also];let cur=i;$("#btnStudio").onclick=()=>photo(cur,false);$("#btnOriginal").onclick=()=>photo(cur,true);$("#modalBody").onclick=e=>{const b=e.target.closest("[data-mem]");if(!b)return;cur=mem[b.dataset.mem];photo(cur,false);$("#modalBody").querySelectorAll("[data-mem]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#modal").scrollTop=0};photo(i,false);
  const pr=["top","bottom","shoes","layer"].filter(s=>s!==i.slot).flatMap(s=>pool(s).map(x=>[score(i,x),x]).sort((a,b)=>b[0]-a[0]).slice(0,s==="layer"?2:3).map(x=>x[1])).slice(0,8);
- const wb=i.slot==="other"?[]:live().filter(w=>w.fits.some(f=>f.includes(id))).slice(0,3);const on=has(id),dups=[...(i.dup?[i.dup]:[]),...items.filter(x=>x.dup===id).map(x=>x.id)].filter(x=>by[x]),mine=looks.filter(l=>l.items.includes(id));
+ const wb=i.slot==="other"?[]:live().filter(w=>w.fits.some(f=>f.includes(id))).slice(0,3);const on=has(id),mine=looks.filter(l=>l.items.includes(id));
  const sp=(l,v)=>`<div><div class="spec-label">${l}</div><div class="spec-val">${v}</div></div>`;
  $("#modalBody").innerHTML=`<div class="modal-kicker">#${i.id} · ${esc(CATEGORY_LABELS[i.category]||i.category)}${i.frame?` · Video ${esc(i.frame)}`:""}</div><h2 class="modal-title">${esc(name(i))}</h2>${i.notes?`<div class="spoken-box"><strong>Spoken note:</strong> “${esc(i.notes)}”</div>`:""}<p class="details-text">${esc(cap(i.details)||"No additional details recorded.")}</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ${on?"btn-accent":"btn-primary"}" data-tog="${id}" data-re="1">${on?"✓ In Outfit":"+ Add to Outfit"}</button>${i.slot==="other"?"":`<button class="btn" data-around="${id}">Build outfit around this</button>`}<button class="btn ${verd[id]==="keep"?"btn-primary":""}" data-vd="keep" data-id="${id}" aria-pressed="${verd[id]==="keep"}">Keep</button><button class="btn ${verd[id]==="donate"?"btn-primary":""}" data-vd="donate" data-id="${id}" aria-pressed="${verd[id]==="donate"}">Donate</button>${dups.map(d=>`<button class="btn" data-open="${d}">Near Dup #${d}</button>`).join("")}</div>
-<div class="specs-grid">${sp("Primary Color",esc(i.color))}${sp("Secondary Colors",esc(i.color2||"None"))}${sp("Pattern",esc(i.pattern))}${sp("Fabric",esc(i.fabric))}${sp("Formality",`${esc(flabel(i.formality))} <span class="formality-bars">${[1,2,3,4,5].map(n=>`<span class="f-bar ${n<=i.formality?"on":""}"></span>`).join("")}</span>`)}${sp("Season",esc(i.seasons))}${sp("Condition",esc(i.condition))}</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px"><button class="btn ${on?"btn-accent":"btn-primary"}" data-tog="${id}" data-re="1">${on?"✓ In Outfit":"+ Add to Outfit"}</button>${i.slot==="other"?"":`<button class="btn" data-around="${id}">Build outfit around this</button>`}<button class="btn ${verd[id]==="keep"?"btn-primary":""}" data-vd="keep" data-id="${id}" aria-pressed="${verd[id]==="keep"}">Keep</button><button class="btn ${verd[id]==="donate"?"btn-primary":""}" data-vd="donate" data-id="${id}" aria-pressed="${verd[id]==="donate"}">Donate</button></div>
+${i.count>1?`<div class="pairings-section" style="margin-top:14px"><h3>You have ${i.count} of these</h3>${i.also.length?`<div class="pairings-row">${[i,...i.also].map((m,n)=>`<button class="pair-card" data-mem="${n}" aria-pressed="${!n}"><img data-f="${esc(m.img||m.orig)}" alt=""><div class="pair-card-label">${esc(name(m))}</div></button>`).join("")}</div>`:""}</div>`:""}<div class="specs-grid">${sp("Primary Color",esc(i.color))}${sp("Secondary Colors",esc(i.color2||"None"))}${sp("Pattern",esc(i.pattern))}${sp("Fabric",esc(i.fabric))}${sp("Formality",`${esc(flabel(i.formality))} <span class="formality-bars">${[1,2,3,4,5].map(n=>`<span class="f-bar ${n<=i.formality?"on":""}"></span>`).join("")}</span>`)}${sp("Season",esc(i.seasons))}${sp("Condition",esc(i.condition))}</div>
 ${mine.length?`<div class="pairings-section"><h3>On Me</h3><div class="pairings-row">${mine.slice(0,8).map(lookCard).join("")}</div></div>`:""}
 ${i.slot==="other"?"":`<div class="pairings-section"><h3>Pairs Well With</h3><div class="pairings-row">${pr.map(p=>`<button class="pair-card" data-open="${p.id}">${im(p)}<div class="pair-card-label">${esc(name(p))}</div></button>`).join("")}</div></div>`}${wb.length?`<div class="pairings-section"><h3>Worth Buying To Go With It</h3><div class="buy-row">${buyRow(wb)}</div></div>`:""}`;openM()}
 function choose(s){$("#modal").classList.add("wide");$("#modalBody").innerHTML=`<h2 class="modal-title">Choose ${s==="shoes"?"shoes":"a "+s}</h2><div class="pick-grid">${pool(s).map(i=>[total(i,{...draft,[s]:null}),i]).sort((a,b)=>b[0]-a[0]).map(([,i])=>`<button class="pick" data-put="${i.id}">${im(i)}<span>${esc(name(i))}</span></button>`).join("")}</div>`;openM()}
