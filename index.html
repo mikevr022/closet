@@ -838,6 +838,19 @@ button,input,select{font-family:inherit;color:inherit}
 .modal-kicker+.modal-title{text-transform:none}
 .pair-card{background:#fff;padding:0;text-align:left}.pair-card img{object-fit:contain}
 .more-btn{display:none}
+.dress:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start}
+.stage-col{position:sticky;top:84px}.stage-wrap{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:#dcdcdb;aspect-ratio:3/4;max-height:calc(100vh - 150px);margin:0 auto}
+#stage{width:100%;height:100%;display:block;object-fit:cover}
+.arrow-row{position:absolute;left:8px;right:8px;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.arrow-row button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.82);font-size:26px;line-height:1;cursor:pointer;padding:0 0 4px}.arrow-row button:hover{background:#fff}
+.stage-note{font-size:13px;color:var(--text-muted);margin-top:8px}.stage-note:empty{display:none}
+.dress-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.dress .btn{text-transform:none;letter-spacing:0;font-size:13px}
+.rack{padding:10px 0 12px;border-bottom:1px solid var(--border)}.rack-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.rack-head h3,.sub{font-size:14px;font-weight:700}.sub{margin:22px 0 10px}
+.rack-cur{font-size:13px;color:var(--text-muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rack-head .clear-link{font-size:13px;padding:4px 0}
+.strip{position:relative;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.mini-card{flex:none;width:78px;height:98px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:3px;cursor:pointer;position:relative;overflow:hidden}.mini-card img{width:100%;height:100%;object-fit:contain;display:block}
+.mini-card.on{border:2px solid var(--accent);padding:2px}.mini-card.soon img{opacity:.38}.mini-card i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:11px;font-weight:600;background:rgba(255,255,255,.88);padding:2px 0;text-align:center}
+.pose-row{display:flex;gap:10px}.pose-row .look-card{width:120px}
 .try-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}.try-btn{font-size:14px;padding:13px 28px}.btn:disabled{opacity:.45;cursor:default}
 .steps{margin:0 0 16px 20px;font-size:14px;display:grid;gap:8px}.steps a{color:var(--accent)}.gk{width:100%;max-width:480px;display:block;padding:12px;margin:4px 0 6px;border:1px solid var(--border);border-radius:var(--radius);font-size:16px}.err{color:var(--accent);font-size:14px;min-height:1.4em;margin-bottom:8px}
 .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--accent);animation:sp 1s linear infinite;margin:8px 0 12px}@keyframes sp{to{transform:rotate(360deg)}}
@@ -872,7 +885,7 @@ aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;
 .closet-grid,.look-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
 .quick-add-btn{left:6px;right:6px;bottom:6px;padding:10px 4px;font-size:10px;letter-spacing:.03em}
 .card-badges{top:6px;left:6px}.sort-select{font-size:16px}
-.view{padding:18px 16px 56px}.buy-card{padding:14px}.buy-fits{grid-template-columns:minmax(0,1fr)}.buy-acts .btn{flex:1 1 40%;text-align:center;padding:12px 8px}.outfit-stage{padding:14px}.outfit-slots{grid-template-columns:1fr 1fr;gap:10px}
+.view{padding:18px 16px 56px}.dress:not([hidden]){display:block;padding-top:0}.stage-col{position:sticky;top:103px;z-index:20;background:#fff;margin:0 -16px;padding-bottom:6px}.stage-wrap{height:56vh;max-height:none;width:100%;aspect-ratio:auto;border-radius:0}#stage{object-fit:cover;object-position:50% 45%}.stage-note{padding:0 16px}.rack-col{padding-top:10px}.dress-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.dress-bar .btn{flex:none}.mini-card{width:68px;height:86px}.buy-card{padding:14px}.buy-fits{grid-template-columns:minmax(0,1fr)}.buy-acts .btn{flex:1 1 40%;text-align:center;padding:12px 8px}.outfit-stage{padding:14px}.outfit-slots{grid-template-columns:1fr 1fr;gap:10px}
 .try-btn{flex:1 1 100%;order:-1}.save-outfit-row input{min-width:0;flex:1 1 100%;font-size:16px}
 .modal-backdrop{padding:10px}.modal-photo{border-right:0;min-height:0;height:min(56vh,440px)}.modal-body{padding:18px 16px}
 .modal-close{width:42px;height:42px}.photo-toggle button{padding:9px 16px}
@@ -888,7 +901,7 @@ aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;
 <div class="brand"><div class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><g fill="#111"><path d="M92 28 L92 128 L38 128 Z"/><path d="M104 56 Q150 88 156 128 L104 128 Z"/><path d="M28 142 L172 142 Q150 172 100 172 Q50 172 28 142 Z"/></g></svg></div><span>My Closet</span></div>
 <div class="nav-tabs">
 <button class="nav-tab" data-view="closet">Wardrobe <span class="pill-count" id="navTotalCount">0</span></button>
-<button class="nav-tab" data-view="outfits">Outfit Builder <span class="pill-count" id="navOutfitCount">0</span></button>
+<button class="nav-tab" data-view="outfits">Dress Me <span class="pill-count" id="navOutfitCount">0</span></button>
 <button class="nav-tab" data-view="me">On Me <span class="pill-count" id="navMeCount">0</span></button>
 <button class="nav-tab" data-view="buy">To Buy <span class="pill-count" id="navBuyCount">0</span></button>
 <button class="nav-tab" data-act="lock">Lock</button></div>
@@ -913,14 +926,13 @@ aside.filters:not(.open) .extra{display:none}.more-btn{display:block;width:100%;
 <select class="sort-select" id="sortSelect" aria-label="Sort"><option value="formality-desc" selected>Formality: high to low</option><option value="formality-asc">Formality: low to high</option><option value="color-asc">Grouped by color</option><option value="type-asc">Type: A to Z</option><option value="id-asc">Order in video</option></select></div>
 <div class="closet-grid" id="closetGrid"></div></section>
 </main></div>
-<div class="view" id="outfitView" hidden>
-<div class="outfit-header-bar"><div><h1>Outfit Builder & Lookbook</h1><p class="lead" style="margin-bottom:0">Pick an occasion, then swap, choose or lock any piece.</p></div>
-<div class="occasion-btns"><button class="btn" data-gen="1">Gym / Lounge</button><button class="btn" data-gen="2">Everyday Casual</button><button class="btn" data-gen="3">Smart Casual</button><button class="btn" data-gen="4">Business / Formal</button></div></div>
-<div class="outfit-stage"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Current Outfit Draft</h2><button class="clear-link" data-act="clear">Clear Draft</button></div>
-<div class="outfit-slots" id="draftSlots"></div>
-<div class="try-bar"><div class="chip-list" id="tryPoses" role="group" aria-label="Pose"></div><button class="btn btn-accent try-btn" data-act="try" id="tryBtn">Try It On</button><button class="clear-link" data-act="setup">Try-on settings</button></div>
-<div class="save-outfit-row"><input type="text" id="outfitNameInput" aria-label="Outfit name" placeholder="Name this outfit" /><button class="btn" data-act="save">Save Outfit</button></div><div id="draftLooks"></div><div id="draftBuy"></div></div>
-<h2>Saved Outfits</h2><div class="saved-outfits-grid" id="savedOutfitsGrid"></div></div>
+<div class="view dress" id="outfitView" hidden>
+<div class="stage-col"><div class="stage-wrap"><canvas id="stage" width="864" height="1152" role="img"></canvas><div id="arrows"></div></div><p id="stageNote" class="stage-note" role="status"></p></div>
+<div class="rack-col"><div class="dress-bar"><button class="btn" data-gen="1">Gym</button><button class="btn" data-gen="2">Casual</button><button class="btn" data-gen="3">Smart casual</button><button class="btn" data-gen="4">Dressy</button><button class="btn btn-primary" data-act="shuffle">Shuffle</button></div>
+<div id="draftSlots"></div><p id="readyNote" class="stage-note"></p>
+<div class="save-outfit-row"><input type="text" id="outfitNameInput" aria-label="Outfit name" placeholder="Name this outfit" /><button class="btn btn-accent" data-act="save">Save Outfit</button><button class="btn" data-act="tuck" id="tuckBtn" hidden></button><button class="btn" data-act="photo">Save picture</button><button class="btn" data-act="clear">Start over</button></div>
+<div id="draftLooks"></div><div id="draftBuy"></div>
+<h3 class="sub">Saved outfits</h3><div class="saved-outfits-grid" id="savedOutfitsGrid"></div></div></div>
 <div class="view" id="meView" hidden></div>
 <div class="view" id="buyView" hidden></div>
 </div>
@@ -1018,15 +1030,15 @@ const J=(k,d)=>{try{return JSON.parse(LS.get(k))??d}catch{return d}};
     }
 
 
-let me=[],mine=[],tryPose="standing",busy=null,wish=[],ws={},showHid=false,key,items=[],looks=[],by={},verd={},saved=[],draft={},locks={},extras=[],pose="all";const urls={};
+let fit={},studio="",tuck={},wish=[],ws={},showHid=false,key,items=[],looks=[],by={},verd={},saved=[],draft={},locks={},extras=[],pose="all";const urls={};
 const state={category:"all",colorFamily:null,formality:null,season:null,pattern:null,search:"",sort:"formality-desc",onlySpoken:false,onlyDuplicates:false,onlyKeep:false,onlyDonate:false};
 const open_=async(buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
-const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt","encrypt"]);
+const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
 async function start(raw){key=await imp(raw);const r=await fetch(META.data,{cache:"no-store"});if(!r.ok){if(r.status===404&&!/[?&]r=/.test(location.search)){if($("#rem").checked)LS.set("k",btoa(String.fromCharCode(...raw)));location.replace("?r="+Date.now());await new Promise(()=>{})}throw Error("net")}
- const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;wish=o.wish||[];me=o.me||[];wish.forEach(w=>{w.isWish=true;w.type=w.type||w.name});ws=J("wish",{});
- items.forEach(i=>{by[i.id]=i;i.also.forEach(m=>by[m.id]=i)});verd=J("verd",{});for(const k in verd){const i=by[k];if(i&&i.id!==k){verd[i.id]??=verd[k];delete verd[k]}}saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
+ const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;wish=o.wish||[];fit=o.fit||{};studio=o.studio;wish.forEach(w=>{w.isWish=true;w.type=w.type||w.name});ws=J("wish",{});
+ items.forEach(i=>{by[i.id]=i;i.also.forEach(m=>by[m.id]=i)});verd=J("verd",{});for(const k in verd){const i=by[k];if(i&&i.id!==k){verd[i.id]??=verd[k];delete verd[k]}}["gkey","gmodel","gmodels"].forEach(LS.del);saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
  const d=J("draft",[]);d.forEach(put);
- $("#lock").hidden=true;await loadMine();$("#app").hidden=false;init();go("closet")}
+ $("#lock").hidden=true;$("#app").hidden=false;init();go("closet")}
 
 $("#f").onsubmit=async e=>{e.preventDefault();$("#err").textContent="";$("#go").disabled=true;$("#go").textContent="Opening";
  try{const pw=$("#p").value.trim().toLowerCase().replace(/[\s-]+/g,"-"),k=await crypto.subtle.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveBits"]);
@@ -1052,11 +1064,11 @@ const cap=s=>s?s[0].toUpperCase()+s.slice(1):"",name=i=>cap(i.color+" "+i.type);
 const SL=[["top","Top"],["layer","Layer"],["bottom","Bottom"],["shoes","Shoes"]];
 const ids=()=>[...SL.map(([s])=>draft[s]).filter(Boolean),...extras];
 const has=id=>ids().includes(id);
-function put(id){const i=by[id];if(!i)return;id=i.id;if(i.slot==="other"){if(!extras.includes(id))extras.push(id)}else draft[i.slot]=id}
-function drop(id){extras=extras.filter(x=>x!==id);for(const s in draft)if(draft[s]===id){delete draft[s];delete locks[s]}}
+function put(id){const i=by[id];delete draft._c;if(!i)return;id=i.id;if(i.slot==="other"){if(!extras.includes(id))extras.push(id)}else draft[i.slot]=id}
+function drop(id){extras=extras.filter(x=>x!==id);for(const s in draft)if(id&&draft[s]===id){delete draft[s];delete locks[s]}}
 const im=(i,extra="")=>`<img data-f="${esc(i.img||i.orig)}" class="${i.img?"":"orig-fallback"}" alt="${esc(name(i))}" ${extra}>`;
-const allLooks=()=>[...mine,...looks];const res=id=>by[id]||wish.find(w=>w.id===id);const nm=x=>x.isWish?x.name:name(x);const same=l=>[...l.items].sort().join()===ids().sort().join();
-const lookCard=l=>`<button class="look-card" data-look="${esc(l.id)}"><img data-f="${esc(l.img)}" alt="Me ${esc(l.pose)} in ${esc(l.items.map(i=>res(i)?nm(res(i)):"").filter(Boolean).join(", "))}"><span>${esc(cap(l.pose))}${l.local?" · made here":""}</span></button>`;
+const allLooks=()=>looks;const res=id=>by[id]||wish.find(w=>w.id===id);const nm=x=>x.isWish?x.name:name(x);const same=l=>[...l.items].sort().join()===ids().sort().join();
+const lookCard=l=>`<button class="look-card" data-look="${esc(l.id)}"><img data-f="${esc(l.img)}" alt="Me ${esc(l.pose)} in ${esc(l.items.map(i=>res(i)?nm(res(i)):"").filter(Boolean).join(", "))}"><span>${esc(cap(l.pose))}</span></button>`;
 function persist(){LS.set("draft",JSON.stringify(ids()));LS.set("saved",JSON.stringify(saved));$("#navOutfitCount").textContent=ids().length}
 const flabel=f=>FORMALITY_LABELS[f]?.split(" · ")[1]||f;
 function chips(box,vals,k,lab){const b=$(box);b.innerHTML=vals.map((v,n)=>`<button class="chip" data-n="${n}" aria-pressed="false">${esc(lab(v))}</button>`).join("");b.onclick=e=>{const c=e.target.closest("button");if(!c)return;const v=vals[c.dataset.n];state[k]=state[k]===v?null:v;sync();grid()};b._sync=()=>[...b.children].forEach((c,n)=>{const on=vals[n]===state[k];c.classList.toggle("active",on);c.setAttribute("aria-pressed",on)})}
@@ -1099,16 +1111,51 @@ ${worn.length?`<div class="pairings-section"><h3>On Me</h3><div class="pairings-
 ${i.slot==="other"?"":`<div class="pairings-section"><h3>Pairs Well With</h3><div class="pairings-row">${pr.map(p=>`<button class="pair-card" data-open="${p.id}">${im(p)}<div class="pair-card-label">${esc(name(p))}</div></button>`).join("")}</div></div>`}${wb.length?`<div class="pairings-section"><h3>Worth Buying To Go With It</h3><div class="buy-row">${buyRow(wb)}</div></div>`:""}`;openM()}
 function choose(s){$("#modal").classList.add("wide");$("#modalBody").innerHTML=`<h2 class="modal-title">Choose ${s==="shoes"?"shoes":"a "+s}</h2><div class="pick-grid">${pool(s).map(i=>[total(i,{...draft,[s]:null}),i]).sort((a,b)=>b[0]-a[0]).map(([,i])=>`<button class="pick" data-put="${i.id}">${im(i)}<span>${esc(name(i))}</span></button>`).join("")}</div>`;openM()}
 function lookD(id){const l=allLooks().find(x=>x.id===id);$("#modal").classList.remove("wide");$("#photoToggle").style.display="none";const m=$("#modalImg");shown=l.img;m.removeAttribute("src");m.className="";m.alt="Me "+l.pose;m.dataset.f=l.img;load(m);
- $("#modalBody").innerHTML=`<div class="modal-kicker">On me · ${esc(l.pose)}</div><h2 class="modal-title">What I'm wearing</h2><div class="pairings-row">${l.items.map(res).filter(Boolean).map(x=>x.isWish?`<button class="pair-card" data-buy="${x.id}"><span class="buy-dot" style="background:${esc(x.hex)};margin:16px;display:block"></span><div class="pair-card-label">${esc(x.name)}</div></button>`:`<button class="pair-card" data-open="${x.id}">${im(x)}<div class="pair-card-label">${esc(name(x))}</div></button>`).join("")}</div><p style="margin-top:18px"><button class="btn btn-primary" data-wear="${esc(l.items.join())}">Open in Outfit Builder</button>${l.local?` <button class="btn" data-dl="${l.id}">Download</button> <button class="btn" data-rmlook="${l.id}">Delete</button>`:""}</p>`;openM()}
+ $("#modalBody").innerHTML=`<div class="modal-kicker">On me · ${esc(l.pose)}</div><h2 class="modal-title">What I'm wearing</h2><div class="pairings-row">${l.items.map(res).filter(Boolean).map(x=>x.isWish?`<button class="pair-card" data-buy="${x.id}"><span class="buy-dot" style="background:${esc(x.hex)};margin:16px;display:block"></span><div class="pair-card-label">${esc(x.name)}</div></button>`:`<button class="pair-card" data-open="${x.id}">${im(x)}<div class="pair-card-label">${esc(name(x))}</div></button>`).join("")}</div><p style="margin-top:18px"><button class="btn btn-primary" data-wear="${esc(l.items.join())}">Mix and match this</button></p>`;openM()}
 /* generator: stays near the occasion, respects locks */
 function fits(i,f){if(/novelty|jersey/.test(i.type))return false;if(!f)return true;if(f===1)return i.formality<=1||(i.formality===2&&i.category==="activewear");if(f>=4)return i.formality>=3;return Math.abs(i.formality-f)<=(f===2?0:1)&&!(f===3&&i.formality<2)&&i.category!=="activewear"}
-function best(s,o,f,not){let p=pool(s).filter(i=>i.id!==not);const m=p.filter(i=>fits(i,f));if(m.length)p=m;return p.map(i=>[total(i,o)+Math.random()*4,i]).sort((a,b)=>b[0]-a[0])[0]?.[1].id}
-let occ=null;function gen(f){occ=f;const o={};for(const s in locks)if(locks[s]&&draft[s])o[s]=draft[s];if(f>=4&&!o.layer){const p=pool("layer").filter(i=>/blazer|jacket/.test(i.type)&&fits(i,f));if(p.length)o.layer=p[Math.random()*p.length|0].id}
- if(!o.top){let p=pool("top").filter(i=>fits(i,f));if(!p.length)p=pool("top");o.top=o.layer||o.bottom||o.shoes?best("top",o,f):p[Math.random()*p.length|0].id}for(const s of["bottom","shoes"])o[s]??=best(s,o,f);draft=o;extras=[];persist();outfit()}
-function outfit(){$("#draftSlots").innerHTML=SL.map(([s,l])=>{const i=by[draft[s]];return`<div class="outfit-slot-card">${i?`<button class="slot-remove" data-drop="${i.id}" aria-label="Remove ${esc(name(i))}">&times;</button>${im(i,`data-open="${i.id}"`)}<div class="outfit-slot-info"><div class="slot-lab">${l}</div><div class="slot-name">${esc(name(i))}</div></div>`:`<button class="slot-empty" data-choose="${s}">+ ${s==="shoes"?"Add shoes":"Add a "+s}</button>`}<div class="slot-acts">${i?`<button data-swap="${s}">Swap</button><button data-choose="${s}">Choose</button><button data-lk="${s}" class="${locks[s]?"on":""}" aria-pressed="${!!locks[s]}">${locks[s]?"Locked":"Lock"}</button>`:`<button data-swap="${s}">Pick for me</button>`}</div></div>`}).join("")+extras.map(id=>by[id]).filter(Boolean).map(i=>`<div class="outfit-slot-card"><button class="slot-remove" data-drop="${i.id}" aria-label="Remove ${esc(name(i))}">&times;</button>${im(i,`data-open="${i.id}"`)}<div class="outfit-slot-info"><div class="slot-lab">Extra</div><div class="slot-name">${esc(name(i))}</div></div></div>`).join("");
- const w=allLooks().filter(same);$("#draftLooks").innerHTML=w.length?`<h2 style="margin-top:22px">On Me</h2><div class="look-grid">${w.map(lookCard).join("")}</div>`:"";
- const dl=ids().map(i=>by[i]),bz=dl.length?forOutfit(dl).slice(0,3):[];$("#draftBuy").innerHTML=bz.length?`<h2 style="margin-top:22px">Would Complete It</h2><div class="buy-row">${buyRow(bz)}</div>`:"";
- $("#tryPoses").innerHTML=["standing","walking","sitting"].map(p=>`<button class="chip ${p===tryPose?"active":""}" data-trypose="${p}" aria-pressed="${p===tryPose}">${cap(p)}</button>`).join("");$("#tryBtn").disabled=!ids().length||!!busy;
+const ready=l=>{const r=l.filter(i=>fit[i.id]);return r.length>1?r:l};
+function best(s,o,f,not){let p=ready(pool(s)).filter(i=>i.id!==not);const m=p.filter(i=>fits(i,f));if(m.length)p=m;return p.map(i=>[total(i,o)+Math.random()*4,i]).sort((a,b)=>b[0]-a[0])[0]?.[1].id}
+let occ=null;function gen(f){occ=f;const o={};for(const s in locks)if(locks[s]&&draft[s])o[s]=draft[s];if(f>=4&&!o.layer){const p=ready(pool("layer")).filter(i=>/blazer|jacket/.test(i.type)&&fits(i,f));if(p.length)o.layer=p[Math.random()*p.length|0].id}
+ if(!o.top){let p=ready(pool("top")).filter(i=>fits(i,f));if(!p.length)p=ready(pool("top"));o.top=o.layer||o.bottom||o.shoes?best("top",o,f):p[Math.random()*p.length|0].id}for(const s of["bottom","shoes"])o[s]??=best(s,o,f);draft=o;extras=[];persist();outfit()}
+const CW=864,CH=1152,imgs={};
+const pic_=f=>imgs[f]??=(async()=>{const e=new Image;e.src=await(urls[f]??=(async()=>URL.createObjectURL(new Blob([await open_(new Uint8Array(await(await fetch(f)).arrayBuffer()))],{type:"image/webp"})))());await e.decode();return e})();
+const slotOf=s=>s==="layer"?null:"base-"+s;
+const HANDS=[[255,575,85,130],[528,575,85,130]];
+/* what to draw, back to front */
+function plan(){const o={};const at=(s,f)=>{const id=draft[s];return id?(fit[id]?id:f):f};const one=extras.find(x=>fit[x]?.kind==="one");
+ const top=at("top","base-top"),bot=at("bottom","base-bottom"),sh=at("shoes","base-shoes"),ly=draft.layer&&fit[draft.layer]?draft.layer:null,tie=extras.find(x=>fit[x]?.kind==="tie"),ex=extras.find(x=>fit[x]?.kind==="top");
+ const L=[{id:"head"}],B=fit[bot],kd=ly&&fit[ly].kind,tk=isTucked()&&!B.partial&&bot!=="base-bottom";
+ if(one)return[...L,{id:one},{id:sh}];
+ const foot=()=>L.push({id:sh});L.push({id:bot+"-x",flat:1});if(B.long)foot();if(!tk)L.push({id:bot});if(!B.long)foot();
+ const T=ex||top;if(!(kd==="pull"&&fit[ly].whole))L.push({id:T,clip:kd==="pull"?[[372,150,126,170]]:kd==="open"?[[322,150,222,560]]:null});
+ if(tk){L.push({id:bot});L.push({id:T,clip:HANDS,flat:1})}
+ if(tie)L.push({id:tie});if(ly)L.push({id:ly});return L}
+const isTucked=()=>{const t=by[draft.top];return tuck[draft.top]??!!(t&&t.formality>=4&&/dress|button/.test(t.type))};
+let drawn=0;async function paint(out){const c=out||$("#stage");if(!c)return;if(!out){const q=c.parentNode.getBoundingClientRect(),R=q.width/q.height||.75;c.height=CH-40;c.width=Math.round((CH-40)*Math.max(.55,Math.min(R,1.6)))}const n=out?drawn:++drawn,L=plan().filter(l=>fit[l.id]);let I,bg;try{[bg,...I]=await Promise.all([pic_(studio),...L.map(l=>pic_(fit[l.id].f))])}catch{$("#stageNote").textContent="Couldn't load the pictures. Check your connection.";return}
+ if(!out&&n!==drawn)return;const body=document.createElement("canvas");body.width=CW;body.height=CH;const g=body.getContext("2d");
+ L.forEach((l,k)=>{const p=fit[l.id],e=I[k];const draw=()=>g.drawImage(e,p.x,p.y,p.w,p.h);g.save();if(l.clip){g.beginPath();l.clip.forEach(q=>g.rect(...q));g.clip()}
+  if(k&&!l.flat){g.save();g.globalCompositeOperation="source-atop";g.shadowColor="rgba(0,0,0,.42)";g.shadowBlur=9;g.shadowOffsetY=4;draw();g.restore()}
+  draw();g.restore()});
+ const x=c.getContext("2d");x.imageSmoothingQuality="high";const oy=out?0:-30,W2=Math.max(CW,c.width);x.drawImage(bg,(c.width-W2)/2,oy,W2,CH);x.drawImage(body,(c.width-CW)/2,oy);c.setAttribute("aria-label","You wearing "+ids().map(i=>name(by[i])).join(", "))}
+const parts=s=>{const l=pool(s);return[...l.filter(i=>fit[i.id]),...l.filter(i=>!fit[i.id])]};
+function step(s,d){const l=parts(s).filter(i=>fit[i.id]);if(!l.length)return;const opt=s==="layer"?[null,...l.map(i=>i.id)]:l.map(i=>i.id);let n=opt.indexOf(draft[s]??null);n=n<0?(d>0?0:opt.length-1):(n+d+opt.length)%opt.length;const id=opt[n];if(id)put(id);else drop(draft[s]);refresh()}
+const HOT={layer:"17%",top:"36%",bottom:"64%",shoes:"91%"};
+const cap2={top:"Tops",layer:"Layers",bottom:"Bottoms",shoes:"Shoes"};
+const scrollOf={};
+function outfit(){if(!draft.top&&!draft.bottom&&!draft.shoes&&!extras.length&&!draft._c){gen(3);return}
+ document.querySelectorAll(".strip").forEach(e=>scrollOf[e.dataset.s]=e.scrollLeft);
+ const wait=ids().filter(i=>!fit[i]),tot=items.length,rd=items.filter(i=>fit[i.id]).length;
+ $("#arrows").innerHTML=SL.map(([s,l])=>`<div class="arrow-row" style="top:${HOT[s]}"><button data-step="${s}:-1" aria-label="Previous ${l.toLowerCase()}">‹</button><button data-step="${s}:1" aria-label="Next ${l.toLowerCase()}">›</button></div>`).join("");
+ $("#stageNote").textContent=wait.length?`Not photographed on you yet: ${wait.map(i=>name(by[i])).join(", ")}. A plain stand-in is shown.`:"";
+ const t=by[draft.top];$("#tuckBtn").hidden=!t||!fit[draft.bottom]||fit[draft.bottom].partial||(draft.layer&&fit[draft.layer]?.kind==="pull");$("#tuckBtn").textContent=isTucked()?"Untuck shirt":"Tuck in shirt";
+ $("#readyNote").textContent=rd<tot?`${rd} of ${tot} pieces can be worn so far. More are being added.`:"";
+ $("#draftSlots").innerHTML=SL.map(([s,l])=>{const cur=by[draft[s]],L=parts(s);return`<section class="rack"><div class="rack-head"><h3>${cap2[s]}</h3><span class="rack-cur">${cur?esc(name(cur)):s==="layer"?"None":"Stand-in"}</span>${cur&&s!=="layer"?`<button class="clear-link" data-lk="${s}" aria-pressed="${!!locks[s]}">${locks[s]?"Unlock":"Lock"}</button>`:""}${cur&&s==="layer"?`<button class="clear-link" data-drop="${cur.id}">Take off</button>`:""}</div>
+<div class="strip" data-s="${s}">${L.map(i=>`<button class="mini-card ${draft[s]===i.id?"on":""} ${fit[i.id]?"":"soon"}" data-pick="${i.id}" aria-pressed="${draft[s]===i.id}" aria-label="${esc(name(i))}">${im(i)}${fit[i.id]?"":"<i>Soon</i>"}</button>`).join("")}</div></section>`}).join("")+(extras.length?`<section class="rack"><div class="rack-head"><h3>Extras</h3></div><div class="strip">${extras.map(i=>`<button class="mini-card on" data-drop="${i}" aria-label="Remove ${esc(name(by[i]))}">${im(by[i])}<i>Remove</i></button>`).join("")}</div></section>`:"");
+ document.querySelectorAll(".strip").forEach(e=>{if(e.dataset.s in scrollOf)e.scrollLeft=scrollOf[e.dataset.s];const on=e.querySelector(".on");if(on&&(on.offsetLeft<e.scrollLeft||on.offsetLeft+on.offsetWidth>e.scrollLeft+e.clientWidth))e.scrollLeft=on.offsetLeft-e.clientWidth/2+40});
+ const dl=ids().map(i=>by[i]),bz=dl.length?forOutfit(dl).slice(0,3):[];$("#draftBuy").innerHTML=bz.length?`<h3 class="sub">Would complete it</h3><div class="buy-row">${buyRow(bz)}</div>`:"";
+ const w=looks.filter(same);$("#draftLooks").innerHTML=w.length>1?`<h3 class="sub">Other poses</h3><div class="pose-row">${w.filter(x=>x.pose!=="standing").map(lookCard).join("")}</div>`:"";
+ paint();
  $("#savedOutfitsGrid").innerHTML=saved.map((o,n)=>{const l=o.ids.map(i=>by[i]).filter(Boolean);return`<div class="saved-outfit-card"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(o.name)}</strong><button class="clear-link" data-del="${n}">Remove</button></div><div class="saved-thumbs">${l.map(i=>im(i,`data-open="${i.id}"`)).join("")}</div><button class="btn" data-wear="${l.map(i=>i.id).join()}">Open</button></div>`}).join("")||`<div style="color:var(--text-muted);font-size:13px;padding:12px 0">No saved outfits yet. Saved outfits stay on this device.</div>`;watch($("#outfitView"))}
 /* things to buy */
 const live=()=>wish.filter(w=>!["own","no"].includes(ws[w.id]));
@@ -1122,49 +1169,12 @@ function buyV(){const l=live(),h=wish.filter(w=>!l.includes(w)),want=l.filter(w=
  $("#navBuyCount").textContent=l.length;
  const c=w=>`<section class="buy-card" id="buy-${w.id}"><div class="buy-head"><h2>${esc(w.name)}</h2>${ws[w.id]==="want"?'<span class="badge badge-keep">On your list</span>':""}</div><p>${esc(w.why)}</p><p class="buy-tip"><strong>Look for:</strong> ${esc(w.tip)}</p>
 <div class="buy-fits">${w.fits.map(f=>`<div class="buy-fit">${f.map(i=>by[i]).filter(Boolean).map(i=>`<button data-open="${i.id}" aria-label="${esc(name(i))}">${im(i)}</button>`).join("")}${tile(w)}</div>`).join("")}</div>
-<div class="buy-acts"><button class="btn ${ws[w.id]==="want"?"btn-primary":""}" data-ws="want" data-id="${w.id}" aria-pressed="${ws[w.id]==="want"}">Want it</button><button class="btn" data-ws="own" data-id="${w.id}">Already own it</button><button class="btn" data-ws="no" data-id="${w.id}">Not for me</button><button class="btn" data-trywish="${w.id}">See it on me</button><a class="btn" href="${esc(shop(w))}" target="_blank" rel="noopener noreferrer">Shop for it</a></div></section>`;
+<div class="buy-acts"><button class="btn ${ws[w.id]==="want"?"btn-primary":""}" data-ws="want" data-id="${w.id}" aria-pressed="${ws[w.id]==="want"}">Want it</button><button class="btn" data-ws="own" data-id="${w.id}">Already own it</button><button class="btn" data-ws="no" data-id="${w.id}">Not for me</button>${fit[w.id]?`<button class="btn" data-trywish="${w.id}">See it on me</button>`:""}<a class="btn" href="${esc(shop(w))}" target="_blank" rel="noopener noreferrer">Shop for it</a></div></section>`;
  $("#buyView").innerHTML=`<h1>To Buy</h1><p class="lead">What's missing from your closet, most useful first. Each one finishes outfits from clothes you already own.</p>${[...want,...rest].map(c).join("")||"<p>Nothing left on the list.</p>"}${h.length?`<h2 style="margin-top:28px">Hidden</h2><p style="margin-top:10px">${h.map(w=>`${esc(w.name)} (${ws[w.id]==="own"?"own it":"not for me"}) <button class="clear-link" data-ws="${ws[w.id]}" data-id="${w.id}">Put back</button>`).join("<br>")}</p>`:""}`;watch($("#buyView"))}
-/* try-on: pictures are made by Gemini with his own key and kept encrypted on this device */
-const API="https://generativelanguage.googleapis.com/v1beta/",PREF=["gemini-nano-banana-3","gemini-nano-banana-2.1","gemini-3-pro-image","gemini-3.1-flash-image"];let busyItems=[];
-const idb=()=>new Promise((y,n)=>{const q=indexedDB.open("closet",1);q.onupgradeneeded=()=>q.result.createObjectStore("looks",{keyPath:"id"});q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)});
-const st=async(m,f)=>{const d=await idb();return new Promise((y,n)=>{const q=f(d.transaction("looks",m).objectStore("looks"));q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)})};
-const seal=async b=>{const n=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:n},key,b)),o=new Uint8Array(12+c.length);o.set(n);o.set(c,12);return o};
-const blobs={};
-async function loadMine(){mine=[];try{const l=await st("readonly",s=>s.getAll());for(const x of l.sort((a,b)=>b.t-a.t)){try{const o=JSON.parse(new TextDecoder().decode(await open_(x.meta)));blobs[x.id]=x;const f="local:"+x.id;urls[f]=(async()=>URL.createObjectURL(new Blob([await open_(x.img)],{type:o.mime})))();mine.push({...o,id:x.id,img:f,local:true})}catch{}}}catch{}}
-async function keep(items,p,bytes,mime){const id="t"+Date.now(),o={items:[...items],pose:p,mime};const rec={id,t:Date.now(),meta:await seal(te.encode(JSON.stringify(o))),img:await seal(bytes)};try{await st("readwrite",s=>s.put(rec))}catch{}
- const f="local:"+id;urls[f]=Promise.resolve(URL.createObjectURL(new Blob([bytes],{type:mime})));mine.unshift({...o,id,img:f,local:true});$("#navMeCount").textContent=allLooks().length;return id}
-async function rmLook(id){try{await st("readwrite",s=>s.delete(id))}catch{}mine=mine.filter(l=>l.id!==id)}
-async function dlLook(id){const l=mine.find(x=>x.id===id),a=document.createElement("a");a.href=await urls[l.img];a.download="outfit-"+l.pose+(l.mime==="image/png"?".png":".jpg");a.click()}
-function sheet(h){$("#modal").classList.add("wide");$("#modalBody").innerHTML=h;openM()}
-function setup(msg=""){const k=LS.get("gkey"),ms=J("gmodels",[]);sheet(`<h2 class="modal-title">Try-on settings</h2>${k?`<p class="details-text">Your Gemini key is saved on this device.</p>${ms.length?`<label for="gm" class="spec-label">Gemini model</label><select id="gm" class="sort-select" style="margin:4px 0 16px;display:block;max-width:100%">${ms.map(m=>`<option ${m===LS.get("gmodel")?"selected":""}>${esc(m)}</option>`).join("")}</select>`:""}<button class="btn" data-act="rmkey">Remove key</button>`:`<p class="details-text">The pictures are made by Gemini on your own Google account, so the site needs your Gemini key once on each device. Google charges your account a few cents per picture.</p>
-<ol class="steps"><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio keys</a> and press Create API key.</li><li>Turn on billing for it if Google asks. Picture models aren't in the free plan.</li><li>Paste the key here.</li></ol>
-<label for="gk" class="spec-label">Gemini API key</label><input id="gk" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" class="gk"><p class="err" id="gerr" role="alert">${esc(msg)}</p><button class="btn btn-accent" data-act="savekey" id="gsave">Save key</button><p class="details-text" style="margin-top:14px">The key stays in this browser and is only sent to Google.</p>`}`);const g=$("#gm");if(g)g.onchange=()=>LS.set("gmodel",g.value)}
-let after=null;
-async function models(k){const r=await fetch(API+"models?pageSize=1000",{headers:{"x-goog-api-key":k}});if(!r.ok)throw Error(r.status===400||r.status===401||r.status===403?"Google didn't accept that key. Copy it again from AI Studio.":"Google returned an error ("+r.status+"). Try again in a minute.");
- const n=((await r.json()).models||[]).filter(m=>/image|banana/.test(m.name)&&(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/",""));return[...PREF.filter(p=>n.includes(p)),...n.filter(x=>!PREF.includes(x))]}
-async function saveKey(){const k=$("#gk").value.trim();if(!k){$("#gerr").textContent="Paste the key first.";return}$("#gsave").disabled=true;$("#gsave").textContent="Checking";$("#gerr").textContent="";
- try{const m=await models(k);if(!m.length)throw Error("This key works, but it has no picture models.");LS.set("gkey",k);LS.set("gmodels",JSON.stringify(m));LS.set("gmodel",m[0]);const p=after;after=null;if(p)tryOn(p);else setup()}
- catch(e){$("#gerr").textContent=e instanceof TypeError?"Couldn't reach Google. Check your connection.":e.message;$("#gsave").disabled=false;$("#gsave").textContent="Save key"}}
-const bytesOf=async f=>open_(new Uint8Array(await(await fetch(f)).arrayBuffer()));
-const b64e=b=>{b=new Uint8Array(b);let s="";for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));return btoa(s)};
-const POSE={standing:"standing relaxed, facing the camera, arms at his sides",walking:"walking, mid-stride, at a slight angle to the camera",sitting:"sitting on a plain wooden stool, facing the camera, hands on his thighs"};
-async function tryOn(l){if(busy)return;l=l.filter(res);if(!l.length)return;busyItems=l;const k=LS.get("gkey");if(!k){after=l;return setup()}
- const p=tryPose,xs=l.map(res),t0=Date.now();busy={};sheet(`<h2 class="modal-title">Putting it on you</h2><p class="details-text">${esc(xs.map(nm).join(", "))}. ${cap(p)}.</p><div class="spin" aria-hidden="true"></div><p id="tsec" role="status">Working</p><p class="details-text" style="margin-top:12px">You can close this. The picture will be in On Me.</p>`);
- const tick=setInterval(()=>{const s=$("#tsec");if(s)s.textContent=Math.round((Date.now()-t0)/1000)+" seconds"},1000);
- try{const parts=[{text:""}];for(const f of me)parts.push({inline_data:{mime_type:"image/webp",data:b64e(await bytesOf(f))}});const desc=[];let n=me.length;
-  for(const x of xs){const f=x.img||x.orig;if(f){parts.push({inline_data:{mime_type:"image/webp",data:b64e(await bytesOf(f))}});desc.push(`Image ${++n}: ${nm(x)}`)}else desc.push(`No image: ${x.name} (${x.hex}). ${x.tip}`)}
-  parts[0].text=`Make a realistic full-body studio photo of the man in image 1, ${POSE[p]}. He is the owner of these photos and these clothes. Image 1 shows his face, build and height. Images 2 to ${me.length} are close-ups of his face. Keep his real face, hair, stubble, age and build exactly. Do not make him slimmer, more muscular, younger or retouched.\nReplace everything he wears in image 1 with exactly these pieces and nothing else:\n${desc.join("\n")}\nEach piece must match its image: color, pattern, print, cut, collar, buttons and length. Jackets, blazers, coats and overshirts are worn open over the shirt. Sweaters and hoodies are worn over the shirt. No brand logos.\nWhole body in frame from head to shoes, plain light grey studio background, soft light, portrait 3:4. No text, no phone, no mirror.`;
-  const m=LS.get("gmodel")||PREF[0],post=c=>fetch(API+"models/"+m+":generateContent",{method:"POST",headers:{"x-goog-api-key":k,"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts}],generationConfig:{responseModalities:["TEXT","IMAGE"],...c}})});
-  let r=await post({imageConfig:{aspectRatio:"3:4"}});if(r.status===400){const e=await r.clone().json().catch(()=>({}));if(/imageConfig|image_config|unknown name/i.test(e.error?.message||""))r=await post({responseFormat:{image:{aspectRatio:"3:4"}}})}
-  const o=await r.json().catch(()=>({}));if(!r.ok){const g=o.error?.message||"";throw Error(/api key|API_KEY/i.test(g)||r.status===401?"Google no longer accepts this key. Remove it in Try-on settings and add a new one.":r.status===429?"Google says this key is out of quota. Picture models need billing turned on in AI Studio. If it's on, wait a minute and try again.":r.status>=500?"Gemini is busy right now. Try again in a minute.":"Gemini said: "+g.slice(0,220))}
-  const c=o.candidates?.[0],pt=(c?.content?.parts||[]).filter(x=>!x.thought&&(x.inlineData||x.inline_data)).pop(),d=pt&&(pt.inlineData||pt.inline_data);if(!d)throw Error("Gemini didn't send a picture this time"+(c?.finishReason&&c.finishReason!=="STOP"?" ("+c.finishReason.toLowerCase().replace(/_/g," ")+")":"")+". Try again or change a piece.");
-  const id=await keep(l,p,b64(d.data),d.mimeType||d.mime_type||"image/png");busy=null;const open=$("#itemModal").classList.contains("open")&&$("#tsec");if(!$("#outfitView").hidden)outfit();if(!$("#meView").hidden)meV();if(open)lookD(id)}
- catch(e){busy=null;const msg=e instanceof TypeError?"Couldn't reach Google. Check your connection and try again.":e.message;sheet(`<h2 class="modal-title">That didn't work</h2><p class="details-text">${esc(msg)}</p><button class="btn btn-accent" data-act="again">Try again</button> <button class="btn" data-act="setup">Try-on settings</button>`);if(!$("#outfitView").hidden)outfit()}
- finally{clearInterval(tick);busy=null}}
-function meV(){const al=allLooks(),l=al.filter(x=>pose==="all"||x.pose===pose);$("#meView").innerHTML=`<h1>On Me</h1>`+(al.length?`<p class="lead">Your outfits, on you. Build one in Outfit Builder and press Try It On to add more.</p><div class="chip-list">${["all",...new Set(al.map(x=>x.pose))].map(p=>`<button class="chip ${p===pose?"active":""}" data-pose="${esc(p)}">${esc(cap(p))}</button>`).join("")}</div><div class="look-grid">${l.map(lookCard).join("")}</div>`:`<p class="lead">Build an outfit and press Try It On.</p>`);watch($("#meView"))}
+function meV(){const al=allLooks(),l=al.filter(x=>pose==="all"||x.pose===pose);$("#meView").innerHTML=`<h1>On Me</h1>`+(al.length?`<p class="lead">Your outfits, on you. Tap one to change pieces.</p><div class="chip-list">${["all",...new Set(al.map(x=>x.pose))].map(p=>`<button class="chip ${p===pose?"active":""}" data-pose="${esc(p)}">${esc(cap(p))}</button>`).join("")}</div><div class="look-grid">${l.map(lookCard).join("")}</div>`:`<p class="lead"></p>`);watch($("#meView"))}
 function go(v){document.querySelectorAll(".nav-tab").forEach(t=>t.classList.toggle("active",t.dataset.view===v));$("#closetView").hidden=v!=="closet";$("#outfitView").hidden=v!=="outfits";$("#meView").hidden=v!=="me";$("#buyView").hidden=v!=="buy";scrollTo(0,0);v==="closet"?grid():v==="outfits"?outfit():v==="buy"?buyV():meV()}
 const refresh=()=>{persist();if(!$("#outfitView").hidden)outfit();else if(!$("#closetView").hidden){const y=scrollY;grid();scrollTo(0,y)}};
-document.addEventListener("click",e=>{if(e.target.id==="itemModal")return closeM();const b=e.target.closest("[data-tog],[data-open],[data-view],[data-act],[data-gen],[data-vd],[data-around],[data-put],[data-look],[data-wear],[data-drop],[data-swap],[data-choose],[data-lk],[data-del],[data-pose],[data-buy],[data-ws],[data-trypose],[data-tryone],[data-trywish],[data-dl],[data-rmlook],#modalCloseBtn");if(!b)return;const d=b.dataset;
+document.addEventListener("click",e=>{if(e.target.id==="itemModal")return closeM();const b=e.target.closest("[data-tog],[data-open],[data-view],[data-act],[data-gen],[data-vd],[data-around],[data-put],[data-look],[data-wear],[data-drop],[data-swap],[data-choose],[data-lk],[data-del],[data-pose],[data-buy],[data-ws],[data-step],[data-pick],[data-tryone],[data-trywish],#modalCloseBtn");if(!b)return;const d=b.dataset;
  if(b.id==="modalCloseBtn")closeM();else if(d.tog){has(d.tog)?drop(d.tog):put(d.tog);refresh();if(d.re)detail(d.tog)}
  else if(d.open)detail(d.open);else if(d.view)go(d.view);else if(d.gen)gen(+d.gen);
  else if(d.vd){verd[d.id]===d.vd?delete verd[d.id]:verd[d.id]=d.vd;LS.set("verd",JSON.stringify(verd));detail(d.id);refresh()}
@@ -1173,13 +1183,14 @@ document.addEventListener("click",e=>{if(e.target.id==="itemModal")return closeM
  else if(d.drop){drop(d.drop);refresh()}else if(d.swap){const s=d.swap,n=best(s,{...draft,[s]:null},occ,draft[s]);if(n)draft[s]=n;locks[s]=false;refresh()}
  else if(d.choose)choose(d.choose);else if(d.lk){locks[d.lk]=!locks[d.lk];outfit()}else if(d.del){saved.splice(+d.del,1);refresh()}
  else if(d.buy){closeM();go("buy");$("#buy-"+d.buy)?.scrollIntoView({block:"center"})}else if(d.ws){ws[d.id]===d.ws?delete ws[d.id]:ws[d.id]=d.ws;LS.set("wish",JSON.stringify(ws));const y=scrollY;buyV();scrollTo(0,y)}else if(d.pose){pose=d.pose;meV()}else if(d.act==="lock"){LS.del("k");location.reload()}
- else if(d.act==="clear"){draft={};extras=[];locks={};refresh()}
+ else if(d.act==="clear"){draft={_c:1};extras=[];locks={};refresh()}
  else if(d.act==="save"){if(!ids().length)return;saved.unshift({name:$("#outfitNameInput").value.trim()||"Outfit "+(saved.length+1),ids:ids()});$("#outfitNameInput").value="";refresh()}
- else if(d.trypose){tryPose=d.trypose;outfit()}else if(d.act==="try")tryOn(ids());else if(d.act==="setup")setup();
- else if(d.tryone){const i=by[d.tryone];if(!has(i.id)||!draft.top||!draft.bottom||!draft.shoes){draft={[i.slot]:i.id};extras=[];locks={[i.slot]:true};gen(Math.min(4,i.formality));locks={}}closeM();go("outfits");tryOn(ids())}
- else if(d.trywish){const w=wish.find(x=>x.id===d.trywish);tryOn([...w.fits[0],w.id])}
- else if(d.act==="again"){tryOn(busyItems)}else if(d.act==="savekey")saveKey();else if(d.act==="rmkey"){LS.del("gkey");setup()}
- else if(d.dl)dlLook(d.dl);else if(d.rmlook){rmLook(d.rmlook).then(()=>{closeM();$("#navMeCount").textContent=allLooks().length;refresh();if(!$("#meView").hidden)meV()})}});
+ else if(d.step){const[s,n]=d.step.split(":");step(s,+n)}else if(d.pick){draft[by[d.pick].slot]===by[d.pick].id&&by[d.pick].slot==="layer"?drop(d.pick):put(d.pick);refresh()}
+ else if(d.act==="shuffle")gen(occ);else if(d.act==="tuck"){tuck[draft.top]=!isTucked();outfit()}
+ else if(d.act==="photo"){const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;paint(cv).then(()=>cv.toBlob(z=>{const u=URL.createObjectURL(z),x=document.createElement("a");x.href=u;x.download="outfit.jpg";x.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)},"image/jpeg",.95))}
+ else if(d.tryone){put(d.tryone);closeM();go("outfits")}
+ else if(d.trywish){const w=wish.find(x=>x.id===d.trywish);draft={};extras=[];w.fits[0].forEach(put);put(w.id);go("outfits")}});
+addEventListener("resize",()=>{if(!$("#outfitView").hidden)paint()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();if(e.key==="Enter"&&e.target.matches(".item-card"))detail(e.target.dataset.open)});
 (async()=>{const k=LS.get("k");if(k)try{await start(b64(k))}catch(x){if(x.name==="OperationError")LS.del("k")}})();
 
