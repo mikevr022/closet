@@ -1121,23 +1121,23 @@ let occ=null;function gen(f){occ=f;const o={};for(const s in locks)if(locks[s]&&
 const CW=864,CH=1152,imgs={};
 const pic_=f=>imgs[f]??=(async()=>{const e=new Image;e.src=await(urls[f]??=(async()=>URL.createObjectURL(new Blob([await open_(new Uint8Array(await(await fetch(f)).arrayBuffer()))],{type:"image/webp"})))());await e.decode();return e})();
 const slotOf=s=>s==="layer"?null:"base-"+s;
-const HANDS=[[255,575,85,130],[528,575,85,130]];
+const HANDS=[[226,530,100,175],[540,530,100,175]];
 /* what to draw, back to front */
 function plan(){const o={};const at=(s,f)=>{const id=draft[s];return id?(fit[id]?id:f):f};const one=extras.find(x=>fit[x]?.kind==="one");
  const top=at("top","base-top"),bot=at("bottom","base-bottom"),sh=at("shoes","base-shoes"),ly=draft.layer&&fit[draft.layer]?draft.layer:null,tie=extras.find(x=>fit[x]?.kind==="tie"),ex=extras.find(x=>fit[x]?.kind==="top");
- const L=[{id:"head"}],B=fit[bot],kd=ly&&fit[ly].kind,tk=isTucked()&&!B.partial&&bot!=="base-bottom";
+ const L=[{id:"head"}],B=fit[bot],kd=ly&&fit[ly].kind,tk=isTucked()&&bot!=="base-bottom";
  if(one)return[...L,{id:one},{id:sh}];
  const foot=()=>L.push({id:sh});L.push({id:bot+"-x",flat:1});if(B.long)foot();if(!tk)L.push({id:bot});if(!B.long)foot();
- const T=ex||top;if(!(kd==="pull"&&fit[ly].whole))L.push({id:T,clip:kd==="pull"?[[372,150,126,170]]:kd==="open"?[[322,150,222,560]]:null});
+ const T=ex||top;if(!(kd==="pull"&&fit[ly].whole))L.push({id:T,clip:tk&&!kd?[[0,0,CW,B.y+16],...HANDS]:kd==="pull"?[[372,150,126,190]]:kd==="open"?[[336,150,194,470]]:null});
  if(tk){L.push({id:bot});L.push({id:T,clip:HANDS,flat:1})}
  if(tie)L.push({id:tie});if(ly)L.push({id:ly});return L}
 const isTucked=()=>{const t=by[draft.top];return tuck[draft.top]??!!(t&&t.formality>=4&&/dress|button/.test(t.type))};
-let drawn=0;async function paint(out){const c=out||$("#stage");if(!c)return;if(!out){const q=c.parentNode.getBoundingClientRect(),R=q.width/q.height||.75;c.height=CH-40;c.width=Math.round((CH-40)*Math.max(.55,Math.min(R,1.6)))}const n=out?drawn:++drawn,L=plan().filter(l=>fit[l.id]);let I,bg;try{[bg,...I]=await Promise.all([pic_(studio),...L.map(l=>pic_(fit[l.id].f))])}catch{$("#stageNote").textContent="Couldn't load the pictures. Check your connection.";return}
+let drawn=0;async function paint(out){const c=out||$("#stage");if(!c)return;if(!out){const q=c.parentNode.getBoundingClientRect(),R=q.width/q.height||.75;c.height=CH-30;c.width=Math.round((CH-30)*Math.max(.55,Math.min(R,1.6)))}const n=out?drawn:++drawn,L=plan().filter(l=>fit[l.id]);let I,bg;try{[bg,...I]=await Promise.all([pic_(studio),...L.map(l=>pic_(fit[l.id].f))])}catch{$("#stageNote").textContent="Couldn't load the pictures. Check your connection.";return}
  if(!out&&n!==drawn)return;const body=document.createElement("canvas");body.width=CW;body.height=CH;const g=body.getContext("2d");
  L.forEach((l,k)=>{const p=fit[l.id],e=I[k];const draw=()=>g.drawImage(e,p.x,p.y,p.w,p.h);g.save();if(l.clip){g.beginPath();l.clip.forEach(q=>g.rect(...q));g.clip()}
   if(k&&!l.flat){g.save();g.globalCompositeOperation="source-atop";g.shadowColor="rgba(0,0,0,.42)";g.shadowBlur=9;g.shadowOffsetY=4;draw();g.restore()}
   draw();g.restore()});
- const x=c.getContext("2d");x.imageSmoothingQuality="high";const oy=out?0:-30,W2=Math.max(CW,c.width);x.drawImage(bg,(c.width-W2)/2,oy,W2,CH);x.drawImage(body,(c.width-CW)/2,oy);c.setAttribute("aria-label","You wearing "+ids().map(i=>name(by[i])).join(", "))}
+ const x=c.getContext("2d");x.imageSmoothingQuality="high";const oy=out?0:-28,W2=Math.max(CW,c.width);x.drawImage(bg,(c.width-W2)/2,oy,W2,CH);x.drawImage(body,(c.width-CW)/2,oy);c.setAttribute("aria-label","You wearing "+ids().map(i=>name(by[i])).join(", "))}
 const parts=s=>{const l=pool(s);return[...l.filter(i=>fit[i.id]),...l.filter(i=>!fit[i.id])]};
 function step(s,d){const l=parts(s).filter(i=>fit[i.id]);if(!l.length)return;const opt=s==="layer"?[null,...l.map(i=>i.id)]:l.map(i=>i.id);let n=opt.indexOf(draft[s]??null);n=n<0?(d>0?0:opt.length-1):(n+d+opt.length)%opt.length;const id=opt[n];if(id)put(id);else drop(draft[s]);refresh()}
 const HOT={layer:"17%",top:"36%",bottom:"64%",shoes:"91%"};
