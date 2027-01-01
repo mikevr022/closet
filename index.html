@@ -1035,7 +1035,7 @@ const state={category:"all",colorFamily:null,formality:null,season:null,pattern:
 const open_=async(buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
 const imp=raw=>crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
 async function start(raw){key=await imp(raw);const r=await fetch(META.data,{cache:"no-store"});if(!r.ok){if(r.status===404&&!/[?&]r=/.test(location.search)){if($("#rem").checked)LS.set("k",btoa(String.fromCharCode(...raw)));location.replace("?r="+Date.now());await new Promise(()=>{})}throw Error("net")}
- const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;wish=o.wish||[];fit=o.fit||{};studio=o.studio;wish.forEach(w=>{w.isWish=true;w.type=w.type||w.name});ws=J("wish",{});
+ const o=JSON.parse(new TextDecoder().decode(await open_(new Uint8Array(await r.arrayBuffer()))));items=o.items;looks=o.looks;wish=o.wish||[];fit=o.fit||{};studio=o.studio;items.forEach(i=>{if(fit[i.id]?.kind==="top")i.slot="top"});wish.forEach(w=>{w.isWish=true;w.type=w.type||w.name});ws=J("wish",{});
  items.forEach(i=>{by[i.id]=i;i.also.forEach(m=>by[m.id]=i)});verd=J("verd",{});for(const k in verd){const i=by[k];if(i&&i.id!==k){verd[i.id]??=verd[k];delete verd[k]}}["gkey","gmodel","gmodels"].forEach(LS.del);saved=J("saved",[]).map(s=>s.ids?s:{name:"Outfit",ids:Object.values(s).filter(Boolean)});
  const d=J("draft",[]);d.forEach(put);
  $("#lock").hidden=true;$("#app").hidden=false;init();go("closet")}
@@ -1126,10 +1126,10 @@ const HANDS=[[226,530,100,175],[540,530,100,175]];
 function plan(){const o={};const at=(s,f)=>{const id=draft[s];return id?(fit[id]?id:f):f};const one=extras.find(x=>fit[x]?.kind==="one");
  const top=at("top","base-top"),bot=at("bottom","base-bottom"),sh=at("shoes","base-shoes"),ly=draft.layer&&fit[draft.layer]?draft.layer:null,tie=extras.find(x=>fit[x]?.kind==="tie"),ex=extras.find(x=>fit[x]?.kind==="top");
  const L=[{id:"head"}],B=fit[bot],kd=ly&&fit[ly].kind,tk=isTucked()&&bot!=="base-bottom";
- if(one)return[...L,{id:one},{id:sh}];
+ if(one)return[...L,{id:sh},{id:one}];
  const foot=()=>L.push({id:sh});L.push({id:bot+"-x",flat:1});if(B.long)foot();if(!tk)L.push({id:bot});if(!B.long)foot();
  const T=ex||top;if(!(kd==="pull"&&fit[ly].whole))L.push({id:T,clip:tk&&!kd?[[0,0,CW,B.y+16],...HANDS]:kd==="pull"?[[372,150,126,190]]:kd==="open"?[[336,150,194,470]]:null});
- if(tk){L.push({id:bot});L.push({id:T,clip:HANDS,flat:1})}
+ if(tk){L.push({id:bot});if(!kd)L.push({id:T,clip:HANDS,flat:1})}
  if(tie)L.push({id:tie});if(ly)L.push({id:ly});return L}
 const isTucked=()=>{const t=by[draft.top];return tuck[draft.top]??!!(t&&t.formality>=4&&/dress|button/.test(t.type))};
 let drawn=0;async function paint(out){const c=out||$("#stage");if(!c)return;if(!out){const q=c.parentNode.getBoundingClientRect(),R=q.width/q.height||.75;c.height=CH-30;c.width=Math.round((CH-30)*Math.max(.55,Math.min(R,1.6)))}const n=out?drawn:++drawn,L=plan().filter(l=>fit[l.id]);let I,bg;try{[bg,...I]=await Promise.all([pic_(studio),...L.map(l=>pic_(fit[l.id].f))])}catch{$("#stageNote").textContent="Couldn't load the pictures. Check your connection.";return}
@@ -1151,7 +1151,7 @@ function outfit(){if(!draft.top&&!draft.bottom&&!draft.shoes&&!extras.length&&!d
  const t=by[draft.top];$("#tuckBtn").hidden=!t||!fit[draft.bottom]||fit[draft.bottom].partial||(draft.layer&&fit[draft.layer]?.kind==="pull");$("#tuckBtn").textContent=isTucked()?"Untuck shirt":"Tuck in shirt";
  $("#readyNote").textContent=rd<tot?`${rd} of ${tot} pieces can be worn so far. More are being added.`:"";
  $("#draftSlots").innerHTML=SL.map(([s,l])=>{const cur=by[draft[s]],L=parts(s);return`<section class="rack"><div class="rack-head"><h3>${cap2[s]}</h3><span class="rack-cur">${cur?esc(name(cur)):s==="layer"?"None":"Stand-in"}</span>${cur&&s!=="layer"?`<button class="clear-link" data-lk="${s}" aria-pressed="${!!locks[s]}">${locks[s]?"Unlock":"Lock"}</button>`:""}${cur&&s==="layer"?`<button class="clear-link" data-drop="${cur.id}">Take off</button>`:""}</div>
-<div class="strip" data-s="${s}">${L.map(i=>`<button class="mini-card ${draft[s]===i.id?"on":""} ${fit[i.id]?"":"soon"}" data-pick="${i.id}" aria-pressed="${draft[s]===i.id}" aria-label="${esc(name(i))}">${im(i)}${fit[i.id]?"":"<i>Soon</i>"}</button>`).join("")}</div></section>`}).join("")+(extras.length?`<section class="rack"><div class="rack-head"><h3>Extras</h3></div><div class="strip">${extras.map(i=>`<button class="mini-card on" data-drop="${i}" aria-label="Remove ${esc(name(by[i]))}">${im(by[i])}<i>Remove</i></button>`).join("")}</div></section>`:"");
+<div class="strip" data-s="${s}">${L.map(i=>`<button class="mini-card ${draft[s]===i.id?"on":""} ${fit[i.id]?"":"soon"}" data-pick="${i.id}" aria-pressed="${draft[s]===i.id}" aria-label="${esc(name(i))}">${im(i)}${fit[i.id]?"":"<i>Soon</i>"}</button>`).join("")}</div></section>`}).join("")+(()=>{const X=pool("other");return X.length?`<section class="rack"><div class="rack-head"><h3>Extras</h3><span class="rack-cur">${extras.length?esc(extras.map(i=>name(by[i])).join(", ")):"None"}</span></div><div class="strip" data-s="other">${X.map(i=>`<button class="mini-card ${extras.includes(i.id)?"on":""}" data-pick="${i.id}" aria-pressed="${extras.includes(i.id)}" aria-label="${esc(name(i))}">${im(i)}</button>`).join("")}</div></section>`:""})();
  document.querySelectorAll(".strip").forEach(e=>{if(e.dataset.s in scrollOf)e.scrollLeft=scrollOf[e.dataset.s];const on=e.querySelector(".on");if(on&&(on.offsetLeft<e.scrollLeft||on.offsetLeft+on.offsetWidth>e.scrollLeft+e.clientWidth))e.scrollLeft=on.offsetLeft-e.clientWidth/2+40});
  const dl=ids().map(i=>by[i]),bz=dl.length?forOutfit(dl).slice(0,3):[];$("#draftBuy").innerHTML=bz.length?`<h3 class="sub">Would complete it</h3><div class="buy-row">${buyRow(bz)}</div>`:"";
  const w=looks.filter(same);$("#draftLooks").innerHTML=w.length>1?`<h3 class="sub">Other poses</h3><div class="pose-row">${w.filter(x=>x.pose!=="standing").map(lookCard).join("")}</div>`:"";
@@ -1185,7 +1185,7 @@ document.addEventListener("click",e=>{if(e.target.id==="itemModal")return closeM
  else if(d.buy){closeM();go("buy");$("#buy-"+d.buy)?.scrollIntoView({block:"center"})}else if(d.ws){ws[d.id]===d.ws?delete ws[d.id]:ws[d.id]=d.ws;LS.set("wish",JSON.stringify(ws));const y=scrollY;buyV();scrollTo(0,y)}else if(d.pose){pose=d.pose;meV()}else if(d.act==="lock"){LS.del("k");location.reload()}
  else if(d.act==="clear"){draft={_c:1};extras=[];locks={};refresh()}
  else if(d.act==="save"){if(!ids().length)return;saved.unshift({name:$("#outfitNameInput").value.trim()||"Outfit "+(saved.length+1),ids:ids()});$("#outfitNameInput").value="";refresh()}
- else if(d.step){const[s,n]=d.step.split(":");step(s,+n)}else if(d.pick){draft[by[d.pick].slot]===by[d.pick].id&&by[d.pick].slot==="layer"?drop(d.pick):put(d.pick);refresh()}
+ else if(d.step){const[s,n]=d.step.split(":");step(s,+n)}else if(d.pick){extras.includes(d.pick)||(draft[by[d.pick].slot]===by[d.pick].id&&by[d.pick].slot==="layer")?drop(d.pick):put(d.pick);refresh()}
  else if(d.act==="shuffle")gen(occ);else if(d.act==="tuck"){tuck[draft.top]=!isTucked();outfit()}
  else if(d.act==="photo"){const cv=document.createElement("canvas");cv.width=CW;cv.height=CH;paint(cv).then(()=>cv.toBlob(z=>{const u=URL.createObjectURL(z),x=document.createElement("a");x.href=u;x.download="outfit.jpg";x.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)},"image/jpeg",.95))}
  else if(d.tryone){put(d.tryone);closeM();go("outfits")}
